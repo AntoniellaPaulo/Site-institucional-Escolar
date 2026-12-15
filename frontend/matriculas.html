@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Matrículas Online — Escola Nova Esperança</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="top-bar">
+      <div class="container top-bar-inner">
+        <div class="contact-info">
+          <span>Tel: +244 900 000 000</span>
+          <span>Email: secretaria@escolanovaesperanca.ao</span>
+        </div>
+        <div class="top-actions">
+          <a href="informacoes.html" class="btn btn-sm btn-accent"
+            >Propinas e Uniforme</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand">
+          <img
+            src="images/logo-escola.png"
+            alt="Logótipo Escola Nova Esperança"
+            class="brand-logo"
+          />
+          <div class="brand-text">
+            <span class="brand-name">Escola Nova Esperança</span>
+            <span class="brand-sub">Pré-Escolar à 9.ª Classe</span>
+          </div>
+        </a>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-label="Abrir menu"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+
+        <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+          <ul class="nav-list">
+            <li><a href="index.html">Início</a></li>
+            <li><a href="matriculas.html" class="active">Matrículas</a></li>
+            <li><a href="comunicados.html">Comunicados</a></li>
+            <li><a href="informacoes.html">Propinas e Uniforme</a></li>
+            <li><a href="gestao.html">Gestão</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-banner">
+        <div class="container">
+          <span class="badge">Ano Letivo</span>
+          <h1>Matrícula Online</h1>
+          <p>
+            Preencha os dados pessoais e escolares do aluno para submeter o
+            pedido de matrícula ou confirmação.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container split-layout">
+          <form id="formMatricula" class="form-card" novalidate>
+            <h2>Dados Pessoais</h2>
+            <p class="form-desc">
+              Informações de identificação do aluno e do encarregado de
+              educação.
+            </p>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="nomeAluno">Nome completo do aluno *</label>
+                <input
+                  type="text"
+                  id="nomeAluno"
+                  name="nomeAluno"
+                  required
+                  placeholder="Ex.: João Manuel António"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="dataNascimento">Data de nascimento *</label>
+                <input
+                  type="date"
+                  id="dataNascimento"
+                  name="dataNascimento"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="encarregado"
+                  >Nome do encarregado de educação *</label
+                >
+                <input
+                  type="text"
+                  id="encarregado"
+                  name="encarregado"
+                  required
+                  placeholder="Ex.: Maria António"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="telefone">Telefone de contacto *</label>
+                <input
+                  type="tel"
+                  id="telefone"
+                  name="telefone"
+                  required
+                  placeholder="Ex.: +244 923 000 000"
+                />
+              </div>
+
+              <div class="form-group form-full">
+                <label for="morada">Morada / Bairro</label>
+                <input
+                  type="text"
+                  id="morada"
+                  name="morada"
+                  placeholder="Ex.: Bairro Maianga, Rua Direita"
+                />
+              </div>
+            </div>
+
+            <hr class="form-divider" />
+
+            <h2>Dados Escolares</h2>
+            <p class="form-desc">
+              Selecione a classe pretendida e o histórico escolar recente.
+            </p>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="classePretendida">Classe pretendida *</label>
+                <select id="classePretendida" name="classePretendida" required>
+                  <option value="">Selecione uma opção</option>
+                  <option value="Pré-Escolar">Educação Pré-Escolar</option>
+                  <option value="1.ª Classe">1.ª Classe</option>
+                  <option value="2.ª Classe">2.ª Classe</option>
+                  <option value="3.ª Classe">3.ª Classe</option>
+                  <option value="4.ª Classe">4.ª Classe</option>
+                  <option value="5.ª Classe">5.ª Classe</option>
+                  <option value="6.ª Classe">6.ª Classe</option>
+                  <option value="7.ª Classe">7.ª Classe</option>
+                  <option value="8.ª Classe">8.ª Classe</option>
+                  <option value="9.ª Classe">9.ª Classe</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="escolaAnterior"
+                  >Escola de origem (se aplicável)</label
+                >
+                <input
+                  type="text"
+                  id="escolaAnterior"
+                  name="escolaAnterior"
+                  placeholder="Ex.: Escola Primária n.º 12"
+                />
+              </div>
+
+              <div class="form-group form-full">
+                <label for="observacoes">Observações adicionais</label>
+                <textarea
+                  id="observacoes"
+                  name="observacoes"
+                  rows="3"
+                  placeholder="Informações úteis sobre o aluno, transferência ou turno..."
+                ></textarea>
+              </div>
+            </div>
+
+            <div
+              id="feedbackMatricula"
+              class="feedback-box"
+              role="alert"
+              hidden
+            ></div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">
+                Enviar Pedido de Matrícula
+              </button>
+              <button type="reset" class="btn btn-outline">
+                Limpar Campos
+              </button>
+            </div>
+          </form>
+
+          <aside class="info-box">
+            <div class="info-box-content">
+              <h3>Como funciona a matrícula</h3>
+              <p>
+                Após o envio online, a secretaria analisa os dados e entra em
+                contacto para concluir o processo presencial.
+              </p>
+              <ul class="check-list">
+                <li>Cópia do documento de identificação ou cédula</li>
+                <li>Boletim de vacinas / declaração escolar anterior</li>
+                <li>Confirmação de vaga e propina inicial</li>
+              </ul>
+              <a href="informacoes.html" class="btn btn-outline btn-block"
+                >Ver Propinas e Uniforme</a
+              >
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <h3>Escola Nova Esperança</h3>
+          <p>Ensino de referência da Educação Pré-Escolar à 9.ª Classe.</p>
+        </div>
+        <div>
+          <h4>Navegação</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Início</a></li>
+            <li><a href="matriculas.html">Matrículas Online</a></li>
+            <li><a href="comunicados.html">Comunicados</a></li>
+            <li><a href="informacoes.html">Propinas e Uniforme</a></li>
+            <li><a href="gestao.html">Gestão</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Secretaria</h4>
+          <p>Segunda a Sexta: 07:30 - 15:30</p>
+          <p>Tel: +244 900 000 000</p>
+          <p>Email: secretaria@escolanovaesperanca.ao</p>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <p>
+          &copy; <span id="anoAtual">2026</span> Escola Nova Esperança. Todos os
+          direitos reservados.
+        </p>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/matriculas.js"></script>
+  </body>
+</html>
