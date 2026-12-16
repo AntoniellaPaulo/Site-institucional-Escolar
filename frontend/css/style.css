@@ -1,8 +1,7 @@
-
 :root {
-  --primary: #163a70;       
+  --primary: #163a70;
   --primary-dark: #0f284e;
-  --accent: #e67e22;        
+  --accent: #e67e22;
   --accent-dark: #cf6d17;
   --bg-light: #f5f7fb;
   --bg-white: #ffffff;
@@ -24,7 +23,9 @@ html {
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu,
+    sans-serif;
   color: var(--text-dark);
   background-color: var(--bg-white);
   line-height: 1.6;
@@ -54,7 +55,6 @@ ul {
   margin-top: 1.5rem;
 }
 
-
 .btn {
   display: inline-block;
   padding: 0.75rem 1.4rem;
@@ -62,7 +62,9 @@ ul {
   font-weight: 600;
   font-size: 0.95rem;
   cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.15s ease;
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease;
   border: 2px solid transparent;
   text-align: center;
 }
@@ -138,7 +140,6 @@ ul {
   color: #9a4d09;
   background-color: #fef0e1;
 }
-
 
 .top-bar {
   background-color: var(--primary-dark);
@@ -218,7 +219,9 @@ ul {
   font-weight: 600;
   font-size: 0.95rem;
   color: var(--text-dark);
-  transition: background-color 0.2s, color 0.2s;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
 }
 
 .nav-list a:hover,
@@ -237,7 +240,6 @@ ul {
   color: var(--primary);
   cursor: pointer;
 }
-
 
 .hero {
   background-size: cover;
@@ -289,7 +291,6 @@ ul {
   gap: 1rem;
   flex-wrap: wrap;
 }
-
 
 .section {
   padding: 4.5rem 0;
@@ -364,7 +365,6 @@ ul {
   color: var(--accent-dark);
   margin-bottom: 0.4rem;
 }
-
 
 .split-layout {
   display: grid;
@@ -457,7 +457,6 @@ ul {
   font-weight: 800;
 }
 
-
 .site-footer {
   background-color: var(--primary-dark);
   color: #cbd5e1;
@@ -497,9 +496,12 @@ ul {
   font-size: 0.85rem;
 }
 
-
 .page-banner {
-  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--primary-dark) 0%,
+    var(--primary) 100%
+  );
   color: #ffffff;
   padding: 3rem 0;
 }
@@ -593,6 +595,38 @@ ul {
   font-size: 0.95rem;
   font-family: inherit;
   color: var(--text-dark);
+}
+
+/* Estilo para campo de envio de documento (type="file") */
+.form-group input[type="file"] {
+  padding: 0.55rem 0.75rem;
+  background-color: var(--bg-light);
+  border: 1px dashed #94a3b8;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.form-group input[type="file"]:hover {
+  border-color: var(--primary);
+  background-color: #edf3fc;
+}
+
+.form-group input[type="file"]::file-selector-button {
+  margin-right: 0.85rem;
+  padding: 0.45rem 0.85rem;
+  border: none;
+  border-radius: 5px;
+  background-color: var(--primary);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.form-group input[type="file"]::file-selector-button:hover {
+  background-color: var(--primary-dark);
 }
 
 .form-group input:focus,
@@ -700,7 +734,6 @@ ul {
     grid-template-columns: 1fr;
   }
 }
-
 
 @media (max-width: 900px) {
   .grid-3 {

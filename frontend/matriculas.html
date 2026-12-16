@@ -71,7 +71,12 @@
 
       <section class="section">
         <div class="container split-layout">
-          <form id="formMatricula" class="form-card" action="inserir_aluno.php" method="POST">
+          <form
+            id="formMatricula"
+            class="form-card"
+            action="inserir_aluno.php"
+            method="POST"
+          >
             <h2>Dados Pessoais</h2>
             <p class="form-desc">
               Informações de identificação do aluno e do encarregado de
@@ -100,13 +105,15 @@
                 />
               </div>
 
-               <div class="form-group">
-                <label for="dataNascimento">Documento</label>
+              <div class="form-group">
+                <label for="documento"
+                  >Documento (cédula / BI / declaração)</label
+                >
                 <input
                   type="file"
                   id="documento"
                   name="documento"
-                  required
+                  accept=".pdf,.jpg,.jpeg,.png"
                 />
               </div>
 

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestão Escolar — Escola Nova Esperança</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="contact-info">
+        <span>Tel: +244 900 000 000</span>
+        <span>Email: secretaria@escolanovaesperanca.ao</span>
+      </div>
+      <div class="top-actions">
+        <a href="index.html" class="btn btn-sm btn-accent">Ver Site Público</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <img src="images/logo-escola.png" alt="Logótipo Escola Nova Esperança" class="brand-logo">
+        <div class="brand-text">
+          <span class="brand-name">Escola Nova Esperança</span>
+          <span class="brand-sub">Pré-Escolar à 9.ª Classe</span>
+        </div>
+      </a>
+
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+        ☰
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+        <ul class="nav-list">
+          <li><a href="index.html">Início</a></li>
+          <li><a href="matriculas.html">Matrículas</a></li>
+          <li><a href="comunicados.html">Comunicados</a></li>
+          <li><a href="informacoes.html">Propinas e Uniforme</a></li>
+          <li><a href="gestao.html" class="active">Gestão</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="badge">Administração</span>
+        <h1>Painel de Gestão Escolar</h1>
+        <p>Publicação de comunicados ou destaques e consulta das matrículas submetidas.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split-layout">
+
+        <form id="formPublicacao" class="form-card" novalidate>
+          <h2>Nova Publicação</h2>
+          <p class="form-desc">Adicione um comunicado ou registo de destaque para o portal escolar.</p>
+
+          <div class="form-group">
+            <label for="tipoPublicacao">Tipo de publicação *</label>
+            <select id="tipoPublicacao" name="tipoPublicacao" required>
+              <option value="comunicado">Comunicado</option>
+              <option value="melhor_aluno">Histórico do Melhor Aluno</option>
+              <option value="propina">Informação de Propina</option>
+            </select>
+          </div>
+
+          <div class="form-group mt-4">
+            <label for="categoriaPublicacao">Categoria / Ano / Classe *</label>
+            <input type="text" id="categoriaPublicacao" name="categoriaPublicacao" required placeholder="Ex.: Pedagógico ou 2025 · 9.ª Classe">
+          </div>
+
+          <div class="form-group mt-4">
+            <label for="tituloPublicacao">Título ou Nome do Aluno *</label>
+            <input type="text" id="tituloPublicacao" name="tituloPublicacao" required placeholder="Ex.: Início do II Trimestre">
+          </div>
+
+          <div class="form-group mt-4">
+            <label for="conteudoPublicacao">Descrição / Detalhes *</label>
+            <textarea id="conteudoPublicacao" name="conteudoPublicacao" rows="4" required placeholder="Escreva o conteúdo da publicação..."></textarea>
+          </div>
+
+          <div id="feedbackPublicacao" class="feedback-box" role="alert" hidden></div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Publicar</button>
+          </div>
+        </form>
+
+        <div>
+          <div class="section-header left">
+            <h2>Matrículas Submetidas</h2>
+            <p>Lista de pedidos recebidos via API ou guardados localmente.</p>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Aluno</th>
+                  <th>Classe</th>
+                  <th>Encarregado</th>
+                  <th>Contacto</th>
+                </tr>
+              </thead>
+              <tbody id="tabelaMatriculasCorpo">
+                <tr>
+                  <td colspan="4">A carregar matrículas...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>Escola Nova Esperança</h3>
+        <p>Ensino de referência da Educação Pré-Escolar à 9.ª Classe.</p>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Início</a></li>
+          <li><a href="matriculas.html">Matrículas Online</a></li>
+          <li><a href="comunicados.html">Comunicados</a></li>
+          <li><a href="informacoes.html">Propinas e Uniforme</a></li>
+          <li><a href="gestao.html">Gestão</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Secretaria</h4>
+        <p>Segunda a Sexta: 07:30 – 15:30</p>
+        <p>Tel: +244 900 000 000</p>
+        <p>Email: secretaria@escolanovaesperanca.ao</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="anoAtual">2026</span> Escola Nova Esperança. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/gestao.js"></script>
+</body>
+</html>
