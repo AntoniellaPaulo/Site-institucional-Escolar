@@ -1,97 +1,180 @@
-document.addEventListener('DOMContentLoaded', async () => {
-  const form = document.getElementById('formPublicacao');
-  const feedback = document.getElementById('feedbackPublicacao');
+document.addEventListener('DOMContentLoaded', () => {
+  const loginSection = document.getElementById('loginGestorSection');
+  const painelSection = document.getElementById('painelGestorSection');
+  const formLogin = document.getElementById('formLoginGestor');
+  const feedbackLogin = document.getElementById('feedbackLogin');
+  const btnSair = document.getElementById('btnSairGestor');
+
+  const formPub = document.getElementById('formPublicacao');
+  const feedbackPub = document.getElementById('feedbackPublicacao');
+  const listaComunicados = document.getElementById('listaComunicadosGestao');
   const corpoMatriculas = document.getElementById('tabelaMatriculasCorpo');
 
-  function mostrarFeedback(msg, tipo) {
-    if (!feedback) return;
-    feedback.hidden = false;
-    feedback.textContent = msg;
-    feedback.className = `feedback-box feedback-${tipo}`;
+  const CHAVE_AUTH = 'gestor_autenticado_ene';
+  const CHAVE_COMUNICADOS = 'comunicados_gestao_ene';
+
+  const comunicadosIniciais = [
+    {
+      id: 'c1',
+      tipo: 'comunicado',
+      categoria: 'Matrículas',
+      titulo: 'Abertura das Matrículas — Pré-Escolar à 9.ª Classe',
+      conteudo: 'O processo de inscrição e renovação de matrícula já está disponível na secretaria escolar.'
+    },
+    {
+      id: 'c2',
+      tipo: 'comunicado',
+      categoria: 'Pedagógico',
+      titulo: 'Reunião de Encarregados de Educação',
+      conteudo: 'Convocatória para apresentação do plano de aulas, critérios de avaliação e acompanhamento do aluno.'
+    }
+  ];
+
+  function mostrarFeedback(el, msg, tipo) {
+    if (!el) return;
+    el.hidden = false;
+    el.textContent = msg;
+    el.className = `feedback-box feedback-${tipo}`;
   }
 
-  async function carregarMatriculas() {
-    if (!corpoMatriculas) return;
+  function atualizarVisibilidadeSessao() {
+    const autenticado = sessionStorage.getItem(CHAVE_AUTH) === '1';
+    if (loginSection) loginSection.hidden = autenticado;
+    if (painelSection) painelSection.hidden = !autenticado;
 
-    try {
-      const res = await fetch('/api/matriculas');
-      if (!res.ok) throw new Error('Sem API');
-      const lista = await res.json();
-
-      if (!Array.isArray(lista) || lista.length === 0) {
-        corpoMatriculas.innerHTML = '<tr><td colspan="4">Nenhuma matrícula registada no servidor ainda.</td></tr>';
-        return;
-      }
-
-      corpoMatriculas.innerHTML = lista
-        .map(
-          (m) => `
-          <tr>
-            <td>${m.nome_aluno || '-'}</td>
-            <td>${m.classe_pretendida || '-'}</td>
-            <td>${m.encarregado || '-'}</td>
-            <td>${m.telefone || '-'}</td>
-          </tr>
-        `
-        )
-        .join('');
-    } catch (_) {
-      const locais = JSON.parse(localStorage.getItem('matriculas_pendentes') || '[]');
-      if (locais.length === 0) {
-        corpoMatriculas.innerHTML = '<tr><td colspan="4">Nenhuma matrícula pendente localmente.</td></tr>';
-        return;
-      }
-
-      corpoMatriculas.innerHTML = locais
-        .map(
-          (m) => `
-          <tr>
-            <td>${m.nome_aluno}</td>
-            <td>${m.classe_pretendida}</td>
-            <td>${m.encarregado}</td>
-            <td>${m.telefone}</td>
-          </tr>
-        `
-        )
-        .join('');
+    if (autenticado) {
+      renderComunicados();
+      carregarMatriculas();
     }
   }
 
-  carregarMatriculas();
+  function obterComunicados() {
+    const salvos = localStorage.getItem(CHAVE_COMUNICADOS);
+    if (!salvos) {
+      localStorage.setItem(CHAVE_COMUNICADOS, JSON.stringify(comunicadosIniciais));
+      return [...comunicadosIniciais];
+    }
+    try {
+      return JSON.parse(salvos);
+    } catch (_) {
+      return [...comunicadosIniciais];
+    }
+  }
 
-  if (!form) return;
+  function salvarComunicados(itens) {
+    localStorage.setItem(CHAVE_COMUNICADOS, JSON.stringify(itens));
+  }
 
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
+  function renderComunicados() {
+    if (!listaComunicados) return;
+    const itens = obterComunicados().filter((item) => item.tipo === 'comunicado');
 
-    const payload = {
-      tipo: form.tipoPublicacao.value,
-      categoria: form.categoriaPublicacao.value.trim(),
-      titulo: form.tituloPublicacao.value.trim(),
-      conteudo: form.conteudoPublicacao.value.trim()
-    };
-
-    if (!payload.categoria || !payload.titulo || !payload.conteudo) {
-      mostrarFeedback('Preencha todos os campos obrigatórios.', 'erro');
+    if (itens.length === 0) {
+      listaComunicados.innerHTML = '<p class="form-desc">Nenhum comunicado criado no momento.</p>';
       return;
     }
 
-    try {
-      const res = await fetch('/api/publicacoes', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
+    listaComunicados.innerHTML = itens
+      .map(
+        (item) => `
+        <article class="card" data-id="${item.id}">
+          <div class="card-body">
+            <span class="tag">${item.categoria}</span>
+            <h3>${item.titulo}</h3>
+            <p>${item.conteudo}</p>
+            <div class="form-actions">
+              <button type="button" class="btn btn-sm btn-outline btn-apagar-comunicado" data-id="${item.id}">
+                Apagar Comunicado
+              </button>
+            </div>
+          </div>
+        </article>
+      `
+      )
+      .join('');
+  }
 
-      if (!res.ok) throw new Error('Erro ao publicar');
-      mostrarFeedback('Publicação guardada na base de dados com sucesso!', 'sucesso');
-      form.reset();
-    } catch (_) {
-      const pubs = JSON.parse(localStorage.getItem('publicacoes_locais') || '[]');
-      pubs.push({ ...payload, criado_em: new Date().toISOString() });
-      localStorage.setItem('publicacoes_locais', JSON.stringify(pubs));
-      mostrarFeedback('Publicação guardada localmente (aguardando ligação ao backend).', 'aviso');
-      form.reset();
+  function carregarMatriculas() {
+    if (!corpoMatriculas) return;
+    const locais = JSON.parse(localStorage.getItem('matriculas_pendentes') || '[]');
+    if (locais.length === 0) {
+      corpoMatriculas.innerHTML = '<tr><td colspan="4">Nenhuma matrícula registada até ao momento.</td></tr>';
+      return;
+    }
+
+    corpoMatriculas.innerHTML = locais
+      .map(
+        (m) => `
+        <tr>
+          <td>${m.nome_aluno || '-'}</td>
+          <td>${m.classe_pretendida || '-'}</td>
+          <td>${m.encarregado || '-'}</td>
+          <td>${m.telefone || '-'}</td>
+        </tr>
+      `
+      )
+      .join('');
+  }
+
+  // Login temporário de frontend (teste: gestor / 1234) — no PHP será substituído por sessão real
+  formLogin?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const user = formLogin.usuarioGestor.value.trim();
+    const pass = formLogin.senhaGestor.value.trim();
+
+    if (user === 'gestor' && pass === '1234') {
+      sessionStorage.setItem(CHAVE_AUTH, '1');
+      if (feedbackLogin) feedbackLogin.hidden = true;
+      atualizarVisibilidadeSessao();
+    } else {
+      mostrarFeedback(feedbackLogin, 'Credenciais inválidas. Para teste local use: gestor / 1234.', 'erro');
     }
   });
+
+  btnSair?.addEventListener('click', () => {
+    sessionStorage.removeItem(CHAVE_AUTH);
+    formLogin?.reset();
+    atualizarVisibilidadeSessao();
+  });
+
+  // Criar publicação
+  formPub?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const payload = {
+      id: String(Date.now()),
+      tipo: formPub.tipoPublicacao.value,
+      categoria: formPub.categoriaPublicacao.value.trim(),
+      titulo: formPub.tituloPublicacao.value.trim(),
+      conteudo: formPub.conteudoPublicacao.value.trim()
+    };
+
+    if (!payload.categoria || !payload.titulo || !payload.conteudo) {
+      mostrarFeedback(feedbackPub, 'Preencha todos os campos obrigatórios.', 'erro');
+      return;
+    }
+
+    const itens = obterComunicados();
+    itens.unshift(payload);
+    salvarComunicados(itens);
+    renderComunicados();
+
+    mostrarFeedback(feedbackPub, 'Publicação criada com sucesso!', 'sucesso');
+    formPub.reset();
+  });
+
+  // Apagar comunicado
+  listaComunicados?.addEventListener('click', (e) => {
+    const botao = e.target.closest('.btn-apagar-comunicado');
+    if (!botao) return;
+
+    const id = botao.dataset.id;
+    const confirmar = confirm('Tem a certeza de que pretende apagar este comunicado?');
+    if (!confirmar) return;
+
+    const atualizados = obterComunicados().filter((item) => item.id !== id);
+    salvarComunicados(atualizados);
+    renderComunicados();
+  });
+
+  atualizarVisibilidadeSessao();
 });

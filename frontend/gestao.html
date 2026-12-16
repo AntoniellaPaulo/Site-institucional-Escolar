@@ -49,73 +49,120 @@
   <main>
     <section class="page-banner">
       <div class="container">
-        <span class="badge">Administração</span>
+        <span class="badge">Área Reservada</span>
         <h1>Painel de Gestão Escolar</h1>
-        <p>Publicação de comunicados ou destaques e consulta das matrículas submetidas.</p>
+        <p>Acesso exclusivo do gestor para publicar/apagar comunicados e consultar matrículas.</p>
       </div>
     </section>
 
-    <section class="section">
-      <div class="container split-layout">
-
-        <form id="formPublicacao" class="form-card" novalidate>
-          <h2>Nova Publicação</h2>
-          <p class="form-desc">Adicione um comunicado ou registo de destaque para o portal escolar.</p>
+    <!-- Bloco de Acesso do Gestor -->
+    <section class="section" id="loginGestorSection">
+      <div class="container" style="max-width: 480px;">
+        <form id="formLoginGestor" class="form-card" novalidate>
+          <h2>Acesso do Gestor</h2>
+          <p class="form-desc">Entre com as credenciais da direção para gerir os comunicados e matrículas.</p>
 
           <div class="form-group">
-            <label for="tipoPublicacao">Tipo de publicação *</label>
-            <select id="tipoPublicacao" name="tipoPublicacao" required>
-              <option value="comunicado">Comunicado</option>
-              <option value="melhor_aluno">Histórico do Melhor Aluno</option>
-              <option value="propina">Informação de Propina</option>
-            </select>
+            <label for="usuarioGestor">Utilizador *</label>
+            <input type="text" id="usuarioGestor" name="usuarioGestor" required placeholder="Ex.: gestor">
           </div>
 
           <div class="form-group mt-4">
-            <label for="categoriaPublicacao">Categoria / Ano / Classe *</label>
-            <input type="text" id="categoriaPublicacao" name="categoriaPublicacao" required placeholder="Ex.: Pedagógico ou 2025 · 9.ª Classe">
+            <label for="senhaGestor">Palavra-passe *</label>
+            <input type="password" id="senhaGestor" name="senhaGestor" required placeholder="••••••••">
           </div>
 
-          <div class="form-group mt-4">
-            <label for="tituloPublicacao">Título ou Nome do Aluno *</label>
-            <input type="text" id="tituloPublicacao" name="tituloPublicacao" required placeholder="Ex.: Início do II Trimestre">
-          </div>
-
-          <div class="form-group mt-4">
-            <label for="conteudoPublicacao">Descrição / Detalhes *</label>
-            <textarea id="conteudoPublicacao" name="conteudoPublicacao" rows="4" required placeholder="Escreva o conteúdo da publicação..."></textarea>
-          </div>
-
-          <div id="feedbackPublicacao" class="feedback-box" role="alert" hidden></div>
+          <div id="feedbackLogin" class="feedback-box" role="alert" hidden></div>
 
           <div class="form-actions">
-            <button type="submit" class="btn btn-primary">Publicar</button>
+            <button type="submit" class="btn btn-primary btn-block">Entrar no Painel</button>
           </div>
         </form>
+      </div>
+    </section>
 
-        <div>
+    <!-- Conteúdo visível apenas após autenticação do gestor -->
+    <section class="section" id="painelGestorSection" hidden>
+      <div class="container">
+
+        <div class="form-actions" style="justify-content: space-between; align-items: center; margin-top: 0; margin-bottom: 2rem;">
+          <div>
+            <span class="tag tag-gold">Sessão do Gestor Ativa</span>
+            <p class="form-desc" style="margin-bottom: 0;">Quando ligares o backend PHP, esta validação passará a usar sessão real no servidor.</p>
+          </div>
+          <button type="button" id="btnSairGestor" class="btn btn-outline btn-sm">Terminar Sessão</button>
+        </div>
+
+        <div class="split-layout">
+          <form id="formPublicacao" class="form-card" novalidate>
+            <h2>Nova Publicação</h2>
+            <p class="form-desc">Adicione um comunicado ou registo de destaque para o portal escolar.</p>
+
+            <div class="form-group">
+              <label for="tipoPublicacao">Tipo de publicação *</label>
+              <select id="tipoPublicacao" name="tipoPublicacao" required>
+                <option value="comunicado">Comunicado</option>
+                <option value="melhor_aluno">Histórico do Melhor Aluno</option>
+                <option value="propina">Informação de Propina</option>
+              </select>
+            </div>
+
+            <div class="form-group mt-4">
+              <label for="categoriaPublicacao">Categoria / Ano / Classe *</label>
+              <input type="text" id="categoriaPublicacao" name="categoriaPublicacao" required placeholder="Ex.: Pedagógico ou 2025 · 9.ª Classe">
+            </div>
+
+            <div class="form-group mt-4">
+              <label for="tituloPublicacao">Título ou Nome do Aluno *</label>
+              <input type="text" id="tituloPublicacao" name="tituloPublicacao" required placeholder="Ex.: Início do II Trimestre">
+            </div>
+
+            <div class="form-group mt-4">
+              <label for="conteudoPublicacao">Descrição / Detalhes *</label>
+              <textarea id="conteudoPublicacao" name="conteudoPublicacao" rows="4" required placeholder="Escreva o conteúdo da publicação..."></textarea>
+            </div>
+
+            <div id="feedbackPublicacao" class="feedback-box" role="alert" hidden></div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Publicar</button>
+            </div>
+          </form>
+
+          <div>
+            <div class="section-header left">
+              <h2>Matrículas Submetidas</h2>
+              <p>Lista de pedidos recebidos.</p>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Aluno</th>
+                    <th>Classe</th>
+                    <th>Encarregado</th>
+                    <th>Contacto</th>
+                  </tr>
+                </thead>
+                <tbody id="tabelaMatriculasCorpo">
+                  <tr>
+                    <td colspan="4">A carregar matrículas...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lista de Comunicados Criados com opção de Apagar -->
+        <div class="mt-4" style="padding-top: 2rem;">
           <div class="section-header left">
-            <h2>Matrículas Submetidas</h2>
-            <p>Lista de pedidos recebidos via API ou guardados localmente.</p>
+            <h2>Comunicados Criados</h2>
+            <p>Visualize os comunicados publicados e remova os que já não se aplicam.</p>
           </div>
 
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Aluno</th>
-                  <th>Classe</th>
-                  <th>Encarregado</th>
-                  <th>Contacto</th>
-                </tr>
-              </thead>
-              <tbody id="tabelaMatriculasCorpo">
-                <tr>
-                  <td colspan="4">A carregar matrículas...</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <div class="grid-2" id="listaComunicadosGestao"></div>
         </div>
 
       </div>
@@ -140,7 +187,7 @@
       </div>
       <div>
         <h4>Secretaria</h4>
-        <p>Segunda a Sexta: 07:30 – 15:30</p>
+        <p>Segunda a Sexta: 07:30 - 15:30</p>
         <p>Tel: +244 900 000 000</p>
         <p>Email: secretaria@escolanovaesperanca.ao</p>
       </div>
