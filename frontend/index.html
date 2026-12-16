@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Escola Nova Esperança — Educação Pré-Escolar à 9.ª Classe</title>
+  <link rel="stylesheet" href="css/swiper-bundle.min.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -50,20 +51,65 @@
 
   <main>
 
-    <!-- Secção Hero (usando imagem2.jpg como fundo principal) -->
-    <section class="hero" style="background-image: url('images/imagem2.jpg');">
-      <div class="hero-overlay">
-        <div class="container hero-content">
-          <span class="badge">Educação Pré-Escolar à 9.ª Classe</span>
-          <h1>Educação de qualidade para construir um futuro brilhante</h1>
-          <p>
-            Na Escola Nova Esperança acompanhamos cada aluno desde a Educação Pré-Escolar
-            até à 9.ª Classe com rigor pedagógico, valores e proximidade às famílias.
-          </p>
-          <div class="hero-actions">
-            <a href="informacoes.html" class="btn btn-outline-light">Propinas e Uniforme</a>
-            <a href="matriculas.html" class="btn btn-primary">Fazer Matrícula Online</a>
+    <!-- Secção Hero dividida: 50% Apresentação + 50% Carrossel Swiper -->
+    <section class="hero-split">
+      <!-- Lado Esquerdo (50%): Mensagem institucional sobre imagem2.jpg -->
+      <div class="hero-left" style="background-image: url('images/imagem2.jpg');">
+        <div class="hero-overlay">
+          <div class="hero-content">
+            <span class="badge">Educação Pré-Escolar à 9.ª Classe</span>
+            <h1>Educação de qualidade para construir um futuro brilhante</h1>
+            <p>
+              Na Escola Nova Esperança acompanhamos cada aluno desde a Educação Pré-Escolar
+              até à 9.ª Classe com rigor pedagógico, valores e proximidade às famílias.
+            </p>
+            <div class="hero-actions">
+              <a href="informacoes.html" class="btn btn-outline-light">Propinas e Uniforme</a>
+              <a href="matriculas.html" class="btn btn-primary">Fazer Matrícula Online</a>
+            </div>
           </div>
+        </div>
+      </div>
+
+      <!-- Lado Direito (50%): Slider Carrossel com Swiper -->
+      <div class="hero-right">
+        <div class="swiper heroSwiper">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <img src="images/imagem1.jpg" alt="Alunos da Escola Nova Esperança em sala de aula">
+              <div class="carousel-caption">
+                <span class="tag tag-gold">Ambiente Escolar</span>
+                <p>Aprendizagem ativa e acompanhamento próximo em cada classe.</p>
+              </div>
+            </div>
+
+            <div class="swiper-slide">
+              <img src="images/imagem3.jpg" alt="Estudantes em atividades escolares">
+              <div class="carousel-caption">
+                <span class="tag tag-gold">Dedicação</span>
+                <p>Formação integral desde a Iniciação até ao I Ciclo.</p>
+              </div>
+            </div>
+
+            <div class="swiper-slide">
+              <img src="images/uniforme01.png" alt="Modelo oficial do uniforme escolar">
+              <div class="carousel-caption">
+                <span class="tag tag-gold">Identidade</span>
+                <p>Uniforme oficial da Escola Nova Esperança.</p>
+              </div>
+            </div>
+
+            <div class="swiper-slide">
+              <img src="images/uniforme02.png" alt="Alunos com uniforme da escola">
+              <div class="carousel-caption">
+                <span class="tag tag-gold">Comunidade</span>
+                <p>Organização, disciplina e espírito de equipa.</p>
+              </div>
+            </div>
+          </div>
+
+      
+          <div class="swiper-pagination"></div>
         </div>
       </div>
     </section>
@@ -152,7 +198,7 @@
       </div>
     </section>
 
-    <!-- Comunicados Recentes + Destaque para Propinas e Uniforme (com imagem1.jpg) -->
+    <!-- Comunicados Recentes + Destaque para Propinas e Uniforme -->
     <section class="section" id="comunicados-resumo">
       <div class="container">
         <div class="split-layout">
@@ -237,6 +283,7 @@
     </div>
   </footer>
 
+  <script src="js/swiper-bundle.min.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
