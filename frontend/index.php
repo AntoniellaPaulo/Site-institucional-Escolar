@@ -1,3 +1,9 @@
+<?php
+require_once __DIR__ . '/../config/conexao.php';
+
+$stmt = $pdo->query('SELECT * FROM comunicados ORDER BY criado_em DESC, id DESC LIMIT 2');
+$comunicadosRecentes = $stmt->fetchAll();
+?>
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -25,7 +31,7 @@
   <!-- Cabeçalho e navegação principal -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="brand">
+      <a href="index.php" class="brand">
         <img src="images/logo-escola.png" alt="Logótipo Escola Nova Esperança" class="brand-logo">
         <div class="brand-text">
           <span class="brand-name">Escola Nova Esperança</span>
@@ -38,12 +44,12 @@
       </button>
 
       <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
-        <ul class="nav-list">
-          <li><a href="index.html" class="active">Início</a></li>
+       <ul class="nav-list">
+          <li><a href="index.php">Início</a></li>
           <li><a href="matriculas.html">Matrículas</a></li>
-          <li><a href="comunicados.html">Comunicados</a></li>
+          <li><a href="comunicados.php">Comunicados</a></li>
           <li><a href="informacoes.html">Propinas e Uniforme</a></li>
-          <li><a href="gestao.html">Gestão</a></li>
+          <li><a href="gestao.php" class="active">Gestão</a></li>
         </ul>
       </nav>
     </div>
@@ -210,21 +216,22 @@
             </div>
 
             <div class="notice-list" id="listaComunicadosHome">
-              <article class="notice-item">
-                <span class="notice-date">Calendário Escolar</span>
-                <h3>Abertura das Matrículas e Confirmações</h3>
-                <p>Já se encontram abertas as inscrições da Educação Pré-Escolar até à 9.ª Classe através do portal online.</p>
-              </article>
-
-              <article class="notice-item">
-                <span class="notice-date">Direção Pedagógica</span>
-                <h3>Reunião Geral com Encarregados de Educação</h3>
-                <p>Apresentação do regulamento interno, calendário de avaliações e normas do uniforme escolar.</p>
-              </article>
+              <?php if (empty($comunicadosRecentes)): ?>
+                <p class="form-desc">Sem comunicados recentes no momento.</p>
+              <?php else: ?>
+                <?php foreach ($comunicadosRecentes as $c): ?>
+                  <article class="notice-item">
+                    <span class="notice-date"><?= htmlspecialchars($c['categoria']) ?></span>
+                    <h3><?= htmlspecialchars($c['titulo']) ?></h3>
+                    <p><?= nl2br(htmlspecialchars($c['conteudo'])) ?></p>
+                  </article>
+                <?php endforeach; ?>
+              <?php endif; ?>
+            </div>
             </div>
 
             <div class="mt-4">
-              <a href="comunicados.html" class="btn btn-outline">Ver todos os comunicados</a>
+              <a href="comunicados.php" class="btn btn-outline">Ver todos os comunicados</a>
             </div>
           </div>
 

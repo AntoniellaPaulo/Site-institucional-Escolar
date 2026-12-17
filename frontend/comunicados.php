@@ -1,3 +1,9 @@
+<?php
+require_once __DIR__ . '/../config/conexao.php';
+
+$stmt = $pdo->query('SELECT * FROM comunicados ORDER BY criado_em DESC, id DESC');
+$comunicados = $stmt->fetchAll();
+?>
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -36,11 +42,11 @@
 
       <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
         <ul class="nav-list">
-          <li><a href="index.html">Início</a></li>
+          <li><a href="index.php">Início</a></li>
           <li><a href="matriculas.html">Matrículas</a></li>
-          <li><a href="comunicados.html" class="active">Comunicados</a></li>
+          <li><a href="comunicados.php">Comunicados</a></li>
           <li><a href="informacoes.html">Propinas e Uniforme</a></li>
-          <li><a href="gestao.html">Gestão</a></li>
+          <li><a href="gestao.php" class="active">Gestão</a></li>
         </ul>
       </nav>
     </div>
@@ -68,37 +74,19 @@
         </div>
 
         <div class="grid-2" id="listaComunicados">
-          <article class="card" data-categoria="Matrículas">
-            <div class="card-body">
-              <span class="tag">Matrículas</span>
-              <h3>Abertura das Matrículas — Pré-Escolar à 9.ª Classe</h3>
-              <p>O processo de inscrição e renovação de matrícula já está disponível online e na secretaria escolar.</p>
-            </div>
-          </article>
-
-          <article class="card" data-categoria="Pedagógico">
-            <div class="card-body">
-              <span class="tag">Pedagógico</span>
-              <h3>Reunião de Encarregados de Educação</h3>
-              <p>Convocatória para apresentação do plano de aulas, critérios de avaliação e acompanhamento do aluno.</p>
-            </div>
-          </article>
-
-          <article class="card" data-categoria="Secretaria">
-            <div class="card-body">
-              <span class="tag">Secretaria</span>
-              <h3>Horário de Atendimento e Documentação</h3>
-              <p>A secretaria atende de segunda a sexta-feira, das 07:30 às 15:30, para declarações e esclarecimentos.</p>
-            </div>
-          </article>
-
-          <article class="card" data-categoria="Pedagógico">
-            <div class="card-body">
-              <span class="tag">Pedagógico</span>
-              <h3>Uso do Uniforme Escolar e Pontualidade</h3>
-              <p>Reforçamos a importância da pontualidade na entrada e do uso correto do uniforme diário.</p>
-            </div>
-          </article>
+         <?php if (empty($comunicados)): ?>
+            <p class="form-desc">Nenhum comunicado publicado no momento.</p>
+          <?php else: ?>
+            <?php foreach ($comunicados as $c): ?>
+              <article class="card" data-categoria="<?= htmlspecialchars($c['categoria']) ?>">
+                <div class="card-body">
+                  <span class="tag"><?= htmlspecialchars($c['categoria']) ?></span>
+                  <h3><?= htmlspecialchars($c['titulo']) ?></h3>
+                  <p><?= nl2br(htmlspecialchars($c['conteudo'])) ?></p>
+                </div>
+              </article>
+            <?php endforeach; ?>
+          <?php endif; ?>
         </div>
       </div>
     </section>
@@ -133,6 +121,6 @@
   </footer>
 
   <script src="js/main.js"></script>
-  <script src="js/comunicados.js"></script>
+  
 </body>
 </html>
