@@ -2,16 +2,7 @@
 session_start();
 require_once __DIR__ . '/../config/conexao.php';
 
-// Cria utilizador inicial automaticamente se a tabela estiver vazia (admin / 123456)
-$totalUsers = (int) $pdo->query('SELECT COUNT(*) FROM utilizadores')->fetchColumn();
-if ($totalUsers === 0) {
-    $stmtAdmin = $pdo->prepare('INSERT INTO utilizadores (usuario, senha, nome) VALUES (:u, :s, :n)');
-    $stmtAdmin->execute([
-        ':u' => 'admin',
-        ':s' => password_hash('123456', PASSWORD_DEFAULT),
-        ':n' => 'Direção Escolar',
-    ]);
-}
+
 
 $erroLogin = '';
 
