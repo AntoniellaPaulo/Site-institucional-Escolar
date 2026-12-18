@@ -28,7 +28,7 @@ $comunicados = $stmt->fetchAll();
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="brand">
+      <a href="index.php" class="brand">
         <img src="images/logo-escola.png" alt="Logótipo Escola Nova Esperança" class="brand-logo">
         <div class="brand-text">
           <span class="brand-name">Escola Nova Esperança</span>
@@ -44,9 +44,8 @@ $comunicados = $stmt->fetchAll();
         <ul class="nav-list">
           <li><a href="index.php">Início</a></li>
           <li><a href="matriculas.html">Matrículas</a></li>
-          <li><a href="comunicados.php">Comunicados</a></li>
+          <li><a href="comunicados.php" class="active">Comunicados</a></li>
           <li><a href="informacoes.html">Propinas e Uniforme</a></li>
-          <li><a href="gestao.php" class="active">Gestão</a></li>
         </ul>
       </nav>
     </div>
@@ -74,7 +73,7 @@ $comunicados = $stmt->fetchAll();
         </div>
 
         <div class="grid-2" id="listaComunicados">
-         <?php if (empty($comunicados)): ?>
+          <?php if (empty($comunicados)): ?>
             <p class="form-desc">Nenhum comunicado publicado no momento.</p>
           <?php else: ?>
             <?php foreach ($comunicados as $c): ?>
@@ -101,11 +100,10 @@ $comunicados = $stmt->fetchAll();
       <div>
         <h4>Navegação</h4>
         <ul class="footer-links">
-          <li><a href="index.html">Início</a></li>
+          <li><a href="index.php">Início</a></li>
           <li><a href="matriculas.html">Matrículas Online</a></li>
-          <li><a href="comunicados.html">Comunicados</a></li>
+          <li><a href="comunicados.php">Comunicados</a></li>
           <li><a href="informacoes.html">Propinas e Uniforme</a></li>
-          <li><a href="gestao.html">Gestão</a></li>
         </ul>
       </div>
       <div>
@@ -121,6 +119,5 @@ $comunicados = $stmt->fetchAll();
   </footer>
 
   <script src="js/main.js"></script>
-  
 </body>
 </html>

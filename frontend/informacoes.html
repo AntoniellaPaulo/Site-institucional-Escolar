@@ -1,275 +1,349 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Propinas e Uniforme — Escola Nova Esperança</title>
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-
-  <!-- Barra superior -->
-  <div class="top-bar">
-    <div class="container top-bar-inner">
-      <div class="contact-info">
-        <span>Tel: +244 900 000 000</span>
-        <span>Email: secretaria@escolanovaesperanca.ao</span>
-      </div>
-      <div class="top-actions">
-        <a href="matriculas.html" class="btn btn-sm btn-accent">Matrículas Online</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- Cabeçalho -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="index.html" class="brand">
-        <img src="images/logo-escola.png" alt="Logótipo Escola Nova Esperança" class="brand-logo">
-        <div class="brand-text">
-          <span class="brand-name">Escola Nova Esperança</span>
-          <span class="brand-sub">Pré-Escolar à 9.ª Classe</span>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Propinas e Uniforme — Escola Nova Esperança</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Barra superior -->
+    <div class="top-bar">
+      <div class="container top-bar-inner">
+        <div class="contact-info">
+          <span>Tel: +244 900 000 000</span>
+          <span>Email: secretaria@escolanovaesperanca.ao</span>
         </div>
-      </a>
-
-      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
-        ☰
-      </button>
-
-      <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
-       <ul class="nav-list">
-          <li><a href="index.php">Início</a></li>
-          <li><a href="matriculas.html">Matrículas</a></li>
-          <li><a href="comunicados.php">Comunicados</a></li>
-          <li><a href="informacoes.html">Propinas e Uniforme</a></li>
-          <li><a href="gestao.php" class="active">Gestão</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <!-- Banner -->
-    <section class="page-banner">
-      <div class="container">
-        <span class="badge">Informações Financeiras e Normas</span>
-        <h1>Propinas e Uniforme Escolar</h1>
-        <p>Consulte os valores mensais das propinas por classe e os preços oficiais do uniforme escolar.</p>
+        <div class="top-actions">
+          <a href="matriculas.html" class="btn btn-sm btn-accent"
+            >Matrículas Online</a
+          >
+        </div>
       </div>
-    </section>
+    </div>
 
-    <!-- =====================================
+    <!-- Cabeçalho -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand">
+          <img
+            src="images/logo-escola.png"
+            alt="Logótipo Escola Nova Esperança"
+            class="brand-logo"
+          />
+          <div class="brand-text">
+            <span class="brand-name">Escola Nova Esperança</span>
+            <span class="brand-sub">Pré-Escolar à 9.ª Classe</span>
+          </div>
+        </a>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-label="Abrir menu"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+
+        <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+          <ul class="nav-list">
+            <li><a href="index.php">Início</a></li>
+            <li><a href="matriculas.html">Matrículas</a></li>
+            <li><a href="comunicados.php">Comunicados</a></li>
+            <li>
+              <a href="informacoes.html" class="active">Propinas e Uniforme</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Banner -->
+      <section class="page-banner">
+        <div class="container">
+          <span class="badge">Informações Financeiras e Normas</span>
+          <h1>Propinas e Uniforme Escolar</h1>
+          <p>
+            Consulte os valores mensais das propinas por classe e os preços
+            oficiais do uniforme escolar.
+          </p>
+        </div>
+      </section>
+
+      <!-- =====================================
          SECÇÃO 1: PROPINAS POR CLASSE
          ===================================== -->
-    <section class="section" id="propinas">
-      <div class="container">
-        <div class="section-header left">
-          <span class="tag">Mensalidades</span>
-          <h2>Tabela de Propinas por Classe</h2>
-          <p>Valores organizados por ciclo e classe (pagamento até ao dia 10 de cada mês).</p>
+      <section class="section" id="propinas">
+        <div class="container">
+          <div class="section-header left">
+            <span class="tag">Mensalidades</span>
+            <h2>Tabela de Propinas por Classe</h2>
+            <p>
+              Valores organizados por ciclo e classe (pagamento até ao dia 10 de
+              cada mês).
+            </p>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Ciclo / Nível</th>
+                  <th>Classe</th>
+                  <th>Inscrição / Confirmação</th>
+                  <th>Propina Mensal</th>
+                  <th>Observações</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Pré-Escolar -->
+                <tr>
+                  <td><strong>Educação Pré-Escolar</strong></td>
+                  <td>Iniciação</td>
+                  <td>10.000 Kz</td>
+                  <td><strong>15.000 Kz</strong></td>
+                  <td>Acompanhamento lúdico e pedagógico</td>
+                </tr>
+
+                <!-- Ensino Primário -->
+                <tr>
+                  <td rowspan="6">
+                    <strong>Ensino Primário</strong><br /><span
+                      style="font-size: 0.82rem; color: var(--text-muted)"
+                      >(1.ª à 6.ª Classe)</span
+                    >
+                  </td>
+                  <td>1.ª Classe</td>
+                  <td>12.000 Kz</td>
+                  <td><strong>18.000 Kz</strong></td>
+                  <td>Turno manhã ou tarde</td>
+                </tr>
+                <tr>
+                  <td>2.ª Classe</td>
+                  <td>12.000 Kz</td>
+                  <td><strong>18.000 Kz</strong></td>
+                  <td>Turno manhã ou tarde</td>
+                </tr>
+                <tr>
+                  <td>3.ª Classe</td>
+                  <td>12.000 Kz</td>
+                  <td><strong>18.000 Kz</strong></td>
+                  <td>Turno manhã ou tarde</td>
+                </tr>
+                <tr>
+                  <td>4.ª Classe</td>
+                  <td>12.000 Kz</td>
+                  <td><strong>18.000 Kz</strong></td>
+                  <td>Turno manhã ou tarde</td>
+                </tr>
+                <tr>
+                  <td>5.ª Classe</td>
+                  <td>13.000 Kz</td>
+                  <td><strong>19.500 Kz</strong></td>
+                  <td>Preparação para exames do primário</td>
+                </tr>
+                <tr>
+                  <td>6.ª Classe</td>
+                  <td>13.000 Kz</td>
+                  <td><strong>19.500 Kz</strong></td>
+                  <td>Exame nacional do ensino primário</td>
+                </tr>
+
+                <!-- I Ciclo do Ensino Secundário -->
+                <tr>
+                  <td rowspan="3">
+                    <strong>I Ciclo do Secundário</strong><br /><span
+                      style="font-size: 0.82rem; color: var(--text-muted)"
+                      >(7.ª à 9.ª Classe)</span
+                    >
+                  </td>
+                  <td>7.ª Classe</td>
+                  <td>15.000 Kz</td>
+                  <td><strong>22.000 Kz</strong></td>
+                  <td>Início do I Ciclo</td>
+                </tr>
+                <tr>
+                  <td>8.ª Classe</td>
+                  <td>15.000 Kz</td>
+                  <td><strong>22.000 Kz</strong></td>
+                  <td>Acompanhamento por disciplinas</td>
+                </tr>
+                <tr>
+                  <td>9.ª Classe</td>
+                  <td>15.000 Kz</td>
+                  <td><strong>24.000 Kz</strong></td>
+                  <td>Exame final do I Ciclo</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
+      </section>
 
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Ciclo / Nível</th>
-                <th>Classe</th>
-                <th>Inscrição / Confirmação</th>
-                <th>Propina Mensal</th>
-                <th>Observações</th>
-              </tr>
-            </thead>
-            <tbody>
-              <!-- Pré-Escolar -->
-              <tr>
-                <td><strong>Educação Pré-Escolar</strong></td>
-                <td>Iniciação</td>
-                <td>10.000 Kz</td>
-                <td><strong>15.000 Kz</strong></td>
-                <td>Acompanhamento lúdico e pedagógico</td>
-              </tr>
-
-              <!-- Ensino Primário -->
-              <tr>
-                <td rowspan="6"><strong>Ensino Primário</strong><br><span style="font-size: 0.82rem; color: var(--text-muted);">(1.ª à 6.ª Classe)</span></td>
-                <td>1.ª Classe</td>
-                <td>12.000 Kz</td>
-                <td><strong>18.000 Kz</strong></td>
-                <td>Turno manhã ou tarde</td>
-              </tr>
-              <tr>
-                <td>2.ª Classe</td>
-                <td>12.000 Kz</td>
-                <td><strong>18.000 Kz</strong></td>
-                <td>Turno manhã ou tarde</td>
-              </tr>
-              <tr>
-                <td>3.ª Classe</td>
-                <td>12.000 Kz</td>
-                <td><strong>18.000 Kz</strong></td>
-                <td>Turno manhã ou tarde</td>
-              </tr>
-              <tr>
-                <td>4.ª Classe</td>
-                <td>12.000 Kz</td>
-                <td><strong>18.000 Kz</strong></td>
-                <td>Turno manhã ou tarde</td>
-              </tr>
-              <tr>
-                <td>5.ª Classe</td>
-                <td>13.000 Kz</td>
-                <td><strong>19.500 Kz</strong></td>
-                <td>Preparação para exames do primário</td>
-              </tr>
-              <tr>
-                <td>6.ª Classe</td>
-                <td>13.000 Kz</td>
-                <td><strong>19.500 Kz</strong></td>
-                <td>Exame nacional do ensino primário</td>
-              </tr>
-
-              <!-- I Ciclo do Ensino Secundário -->
-              <tr>
-                <td rowspan="3"><strong>I Ciclo do Secundário</strong><br><span style="font-size: 0.82rem; color: var(--text-muted);">(7.ª à 9.ª Classe)</span></td>
-                <td>7.ª Classe</td>
-                <td>15.000 Kz</td>
-                <td><strong>22.000 Kz</strong></td>
-                <td>Início do I Ciclo</td>
-              </tr>
-              <tr>
-                <td>8.ª Classe</td>
-                <td>15.000 Kz</td>
-                <td><strong>22.000 Kz</strong></td>
-                <td>Acompanhamento por disciplinas</td>
-              </tr>
-              <tr>
-                <td>9.ª Classe</td>
-                <td>15.000 Kz</td>
-                <td><strong>24.000 Kz</strong></td>
-                <td>Exame final do I Ciclo</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================
+      <!-- =====================================
          SECÇÃO 2: UNIFORME ESCOLAR E PREÇOS POR CLASSE
          ===================================== -->
-    <section class="section section-alt" id="uniforme">
-      <div class="container">
-        <div class="section-header left">
-          <span class="tag tag-gold">Apresentação Oficial</span>
-          <h2>Uniforme Escolar e Preços por Classe</h2>
-          <p>Modelos oficiais da Escola Nova Esperança e respetivos valores por nível de ensino.</p>
-        </div>
-
-        <!-- Apresentação visual com as imagens dos uniformes -->
-        <div class="uniform-box">
-          <div class="grid-2" style="gap: 1rem;">
-            <div>
-              <img src="images/uniforme01.png" alt="Modelo oficial do uniforme diário" class="uniform-img">
-              <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.45rem; text-align: center;">
-                <strong>Modelo 1:</strong> Uniforme Diário Oficial
-              </p>
-            </div>
-            <div>
-              <img src="images/uniforme02.png" alt="Alunos com uniforme escolar" class="uniform-img">
-              <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.45rem; text-align: center;">
-                <strong>Modelo 2:</strong> Conjunto Completo / Educação Física
-              </p>
-            </div>
-          </div>
-
-          <div>
-            <h3 style="color: var(--primary); margin-bottom: 0.65rem;">Normas e Composição do Uniforme</h3>
-            <p style="color: var(--text-muted); margin-bottom: 1rem;">
-              O uso do uniforme completo é obrigatório em todas as aulas e atividades oficiais da escola.
+      <section class="section section-alt" id="uniforme">
+        <div class="container">
+          <div class="section-header left">
+            <span class="tag tag-gold">Apresentação Oficial</span>
+            <h2>Uniforme Escolar e Preços por Classe</h2>
+            <p>
+              Modelos oficiais da Escola Nova Esperança e respetivos valores por
+              nível de ensino.
             </p>
-            <ul class="check-list">
-              <li><strong>Uniforme Diário:</strong> Camisa/polo oficial com emblema bordado da escola e calça ou saia azul-marinho.</li>
-              <li><strong>Educação Física:</strong> T-shirt institucional e calção/fato de treino oficial.</li>
-              <li><strong>Calçado:</strong> Sapatos pretos ou ténis escuros discretos e meias brancas.</li>
-              <li><strong>Aquisição:</strong> Disponível na secretaria escolar mediante tamanho do aluno.</li>
-            </ul>
-            <a href="matriculas.html" class="btn btn-primary">Fazer Matrícula Online</a>
+          </div>
+
+          <!-- Apresentação visual com as imagens dos uniformes -->
+          <div class="uniform-box">
+            <div class="grid-2" style="gap: 1rem">
+              <div>
+                <img
+                  src="images/uniforme01.png"
+                  alt="Modelo oficial do uniforme diário"
+                  class="uniform-img"
+                />
+                <p
+                  style="
+                    font-size: 0.85rem;
+                    color: var(--text-muted);
+                    margin-top: 0.45rem;
+                    text-align: center;
+                  "
+                >
+                  <strong>Modelo 1:</strong> Uniforme Diário Oficial
+                </p>
+              </div>
+              <div>
+                <img
+                  src="images/uniforme02.png"
+                  alt="Alunos com uniforme escolar"
+                  class="uniform-img"
+                />
+                <p
+                  style="
+                    font-size: 0.85rem;
+                    color: var(--text-muted);
+                    margin-top: 0.45rem;
+                    text-align: center;
+                  "
+                >
+                  <strong>Modelo 2:</strong> Conjunto Completo / Educação Física
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <h3 style="color: var(--primary); margin-bottom: 0.65rem">
+                Normas e Composição do Uniforme
+              </h3>
+              <p style="color: var(--text-muted); margin-bottom: 1rem">
+                O uso do uniforme completo é obrigatório em todas as aulas e
+                atividades oficiais da escola.
+              </p>
+              <ul class="check-list">
+                <li>
+                  <strong>Uniforme Diário:</strong> Camisa/polo oficial com
+                  emblema bordado da escola e calça ou saia azul-marinho.
+                </li>
+                <li>
+                  <strong>Educação Física:</strong> T-shirt institucional e
+                  calção/fato de treino oficial.
+                </li>
+                <li>
+                  <strong>Calçado:</strong> Sapatos pretos ou ténis escuros
+                  discretos e meias brancas.
+                </li>
+                <li>
+                  <strong>Aquisição:</strong> Disponível na secretaria escolar
+                  mediante tamanho do aluno.
+                </li>
+              </ul>
+              <a href="matriculas.html" class="btn btn-primary"
+                >Fazer Matrícula Online</a
+              >
+            </div>
+          </div>
+
+          <!-- Tabela de Preços do Uniforme agrupada por Classe -->
+          <div class="table-wrap mt-4">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Grupo de Classes</th>
+                  <th>Uniforme Diário (Camisa + Calça/Saia)</th>
+                  <th>Uniforme de Educação Física</th>
+                  <th>Kit Completo (Diário + Ed. Física)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Educação Pré-Escolar</strong> (Iniciação)</td>
+                  <td>9.500 Kz</td>
+                  <td>6.500 Kz</td>
+                  <td><strong>15.000 Kz</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Ensino Primário</strong> (1.ª à 4.ª Classe)</td>
+                  <td>11.000 Kz</td>
+                  <td>7.500 Kz</td>
+                  <td><strong>17.500 Kz</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Ensino Primário</strong> (5.ª e 6.ª Classe)</td>
+                  <td>12.000 Kz</td>
+                  <td>8.000 Kz</td>
+                  <td><strong>19.000 Kz</strong></td>
+                </tr>
+                <tr>
+                  <td>
+                    <strong>I Ciclo do Secundário</strong> (7.ª à 9.ª Classe)
+                  </td>
+                  <td>13.500 Kz</td>
+                  <td>9.000 Kz</td>
+                  <td><strong>21.500 Kz</strong></td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
+      </section>
+    </main>
 
-        <!-- Tabela de Preços do Uniforme agrupada por Classe -->
-        <div class="table-wrap mt-4">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Grupo de Classes</th>
-                <th>Uniforme Diário (Camisa + Calça/Saia)</th>
-                <th>Uniforme de Educação Física</th>
-                <th>Kit Completo (Diário + Ed. Física)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Educação Pré-Escolar</strong> (Iniciação)</td>
-                <td>9.500 Kz</td>
-                <td>6.500 Kz</td>
-                <td><strong>15.000 Kz</strong></td>
-              </tr>
-              <tr>
-                <td><strong>Ensino Primário</strong> (1.ª à 4.ª Classe)</td>
-                <td>11.000 Kz</td>
-                <td>7.500 Kz</td>
-                <td><strong>17.500 Kz</strong></td>
-              </tr>
-              <tr>
-                <td><strong>Ensino Primário</strong> (5.ª e 6.ª Classe)</td>
-                <td>12.000 Kz</td>
-                <td>8.000 Kz</td>
-                <td><strong>19.000 Kz</strong></td>
-              </tr>
-              <tr>
-                <td><strong>I Ciclo do Secundário</strong> (7.ª à 9.ª Classe)</td>
-                <td>13.500 Kz</td>
-                <td>9.000 Kz</td>
-                <td><strong>21.500 Kz</strong></td>
-              </tr>
-            </tbody>
-          </table>
+    <!-- Rodapé -->
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <h3>Escola Nova Esperança</h3>
+          <p>Ensino de referência da Educação Pré-Escolar à 9.ª Classe.</p>
+        </div>
+        <div>
+          <h4>Navegação</h4>
+          <ul class="footer-links">
+            <li><a href="index.php">Início</a></li>
+            <li><a href="matriculas.html">Matrículas Online</a></li>
+            <li><a href="comunicados.php">Comunicados</a></li>
+            <li><a href="informacoes.html">Propinas e Uniforme</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Secretaria</h4>
+          <p>Segunda a Sexta: 07:30 - 15:30</p>
+          <p>Tel: +244 900 000 000</p>
+          <p>Email: secretaria@escolanovaesperanca.ao</p>
         </div>
       </div>
-    </section>
-  </main>
+      <div class="container footer-bottom">
+        <p>
+          © <span id="anoAtual">2026</span> Escola Nova Esperança. Todos os
+          direitos reservados.
+        </p>
+      </div>
+    </footer>
 
-  <!-- Rodapé -->
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div>
-        <h3>Escola Nova Esperança</h3>
-        <p>Ensino de referência da Educação Pré-Escolar à 9.ª Classe.</p>
-      </div>
-      <div>
-        <h4>Navegação</h4>
-        <ul class="footer-links">
-          <li><a href="index.html">Início</a></li>
-          <li><a href="matriculas.html">Matrículas Online</a></li>
-          <li><a href="comunicados.html">Comunicados</a></li>
-          <li><a href="informacoes.html">Propinas e Uniforme</a></li>
-          <li><a href="gestao.html">Gestão</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Secretaria</h4>
-        <p>Segunda a Sexta: 07:30 - 15:30</p>
-        <p>Tel: +244 900 000 000</p>
-        <p>Email: secretaria@escolanovaesperanca.ao</p>
-      </div>
-    </div>
-    <div class="container footer-bottom">
-      <p>© <span id="anoAtual">2026</span> Escola Nova Esperança. Todos os direitos reservados.</p>
-    </div>
-  </footer>
-
-  <script src="js/main.js"></script>
-</body>
+    <script src="js/main.js"></script>
+  </body>
 </html>

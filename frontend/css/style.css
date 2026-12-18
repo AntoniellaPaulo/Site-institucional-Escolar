@@ -807,6 +807,117 @@ ul {
   text-align: center;
   font-size: 0.85rem;
 }
+/* =========================================
+   PAINEL DE GESTÃO (ADMIN)
+   ========================================= */
+.login-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 440px;
+}
+
+.admin-header-user {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.admin-user-label {
+  font-size: 0.92rem;
+  color: var(--text-dark);
+}
+
+.admin-alert {
+  margin-top: 0;
+  margin-bottom: 1.75rem;
+}
+
+.admin-stats {
+  margin-bottom: 2.5rem;
+}
+
+.stat-card {
+  background-color: var(--bg-light);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 1.35rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.stat-value {
+  font-size: 2rem;
+  color: var(--primary-dark);
+  line-height: 1.2;
+}
+
+.admin-block {
+  margin-bottom: 3rem;
+}
+
+.data-table tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table-sub {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+}
+
+.table-tag {
+  margin-bottom: 0;
+  white-space: nowrap;
+}
+
+.table-empty {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 2rem 1rem;
+}
+
+.admin-notice-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  gap: 1.25rem;
+}
+
+.admin-notice-footer {
+  border-top: 1px solid var(--border);
+  padding-top: 0.9rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-danger {
+  background-color: #dc2626;
+  color: #ffffff;
+}
+
+.btn-danger:hover {
+  background-color: #b91c1c;
+}
 
 /* =========================================
    RESPONSIVIDADE

@@ -44,12 +44,11 @@ $comunicadosRecentes = $stmt->fetchAll();
       </button>
 
       <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
-       <ul class="nav-list">
-          <li><a href="index.php">Início</a></li>
+        <ul class="nav-list">
+          <li><a href="index.php" class="active">Início</a></li>
           <li><a href="matriculas.html">Matrículas</a></li>
           <li><a href="comunicados.php">Comunicados</a></li>
           <li><a href="informacoes.html">Propinas e Uniforme</a></li>
-          <li><a href="gestao.php" class="active">Gestão</a></li>
         </ul>
       </nav>
     </div>
@@ -59,7 +58,6 @@ $comunicadosRecentes = $stmt->fetchAll();
 
     <!-- Secção Hero dividida: 50% Apresentação + 50% Carrossel Swiper -->
     <section class="hero-split">
-      <!-- Lado Esquerdo (50%): Mensagem institucional sobre imagem2.jpg -->
       <div class="hero-left" style="background-image: url('images/imagem2.jpg');">
         <div class="hero-overlay">
           <div class="hero-content">
@@ -77,7 +75,6 @@ $comunicadosRecentes = $stmt->fetchAll();
         </div>
       </div>
 
-      <!-- Lado Direito (50%): Slider Carrossel com Swiper -->
       <div class="hero-right">
         <div class="swiper heroSwiper">
           <div class="swiper-wrapper">
@@ -113,8 +110,6 @@ $comunicadosRecentes = $stmt->fetchAll();
               </div>
             </div>
           </div>
-
-      
           <div class="swiper-pagination"></div>
         </div>
       </div>
@@ -228,7 +223,6 @@ $comunicadosRecentes = $stmt->fetchAll();
                 <?php endforeach; ?>
               <?php endif; ?>
             </div>
-            </div>
 
             <div class="mt-4">
               <a href="comunicados.php" class="btn btn-outline">Ver todos os comunicados</a>
@@ -269,11 +263,10 @@ $comunicadosRecentes = $stmt->fetchAll();
       <div>
         <h4>Navegação</h4>
         <ul class="footer-links">
-          <li><a href="index.html">Início</a></li>
+          <li><a href="index.php">Início</a></li>
           <li><a href="matriculas.html">Matrículas Online</a></li>
-          <li><a href="comunicados.html">Comunicados</a></li>
+          <li><a href="comunicados.php">Comunicados</a></li>
           <li><a href="informacoes.html">Propinas e Uniforme</a></li>
-          <li><a href="gestao.html">Gestão</a></li>
         </ul>
       </div>
 
