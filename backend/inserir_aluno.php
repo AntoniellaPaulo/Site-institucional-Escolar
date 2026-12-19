@@ -13,6 +13,7 @@ $encarregado       = trim($_POST['encarregado'] ?? '');
 $telefone          = trim($_POST['telefone'] ?? '');
 $morada            = trim($_POST['morada'] ?? '');
 $classe_pretendida = trim($_POST['classePretendida'] ?? $_POST['classe_pretendida'] ?? '');
+$classe_anterior   = trim($_POST['classeAnteriorRegistro'] ?? '');
 $escola_anterior   = trim($_POST['escolaAnterior'] ?? $_POST['escola_anterior'] ?? '');
 $observacoes       = trim($_POST['observacoes'] ?? '');
 
@@ -22,20 +23,32 @@ if (!in_array($tipo_pedido, ['Matrícula', 'Confirmação'], true)) {
 
 $eConfirmacao = ($tipo_pedido === 'Confirmação');
 
-if ($nome_aluno === '' || $encarregado === '' || $telefone === '' || $classe_pretendida === '') {
+if ($nome_aluno === '' || $encarregado === '' || $telefone === '') {
     die('Erro: preencha todos os campos obrigatórios.');
 }
-if (!$eConfirmacao && $data_nascimento === '') {
-    die('Erro: informe a data de nascimento para nova matrícula.');
+
+if (!$eConfirmacao) {
+    if ($data_nascimento === '' || $classe_pretendida === '') {
+        die('Erro: informe data de nascimento e classe pretendida para nova matrícula.');
+    }
+} else {
+    if ($classe_anterior === '') {
+        $stmtHist = $pdo->prepare(
+            'SELECT classe_pretendida FROM matriculas WHERE LOWER(nome_aluno) = LOWER(:nome) ORDER BY id DESC LIMIT 1'
+        );
+        $stmtHist->execute([':nome' => $nome_aluno]);
+        $classe_anterior = (string) ($stmtHist->fetchColumn() ?: 'Não informada');
+    }
+    $classe_pretendida = $classe_anterior;
 }
 
-$dataNascimentoDb = $data_nascimento !== '' ? $data_nascimento : null;
+$dataNascimentoDb = (!$eConfirmacao && $data_nascimento !== '') ? $data_nascimento : null;
 
 $nomeFicheiro = null;
 if (!$eConfirmacao && isset($_FILES['documento']) && $_FILES['documento']['error'] === UPLOAD_ERR_OK) {
     $pastaUploads = __DIR__ . '/../uploads';
-    if (!is_dir($pastaUploads)) {
-        mkdir($pastaUploads, 0775, true);
+    if (!is_dir($pastaUploads) && !mkdir($pastaUploads, 0775, true) && !is_dir($pastaUploads)) {
+        die('Erro: não foi possível criar a pasta uploads.');
     }
 
     $extensao = strtolower(pathinfo($_FILES['documento']['name'], PATHINFO_EXTENSION));
@@ -51,24 +64,31 @@ if (!$eConfirmacao && isset($_FILES['documento']) && $_FILES['documento']['error
     }
 }
 
-$sql = 'INSERT INTO matriculas
-        (tipo_pedido, estado, nome_aluno, data_nascimento, documento, encarregado, telefone, morada, classe_pretendida, escola_anterior, observacoes)
-        VALUES
-        (:tipo_pedido, "Pendente", :nome_aluno, :data_nascimento, :documento, :encarregado, :telefone, :morada, :classe_pretendida, :escola_anterior, :observacoes)';
+try {
+    $sql = 'INSERT INTO matriculas
+            (tipo_pedido, estado, nome_aluno, data_nascimento, documento, encarregado, telefone, morada, classe_pretendida, classe_anterior, escola_anterior, observacoes)
+            VALUES
+            (:tipo_pedido, :estado, :nome_aluno, :data_nascimento, :documento, :encarregado, :telefone, :morada, :classe_pretendida, :classe_anterior, :escola_anterior, :observacoes)';
 
-$stmt = $pdo->prepare($sql);
-$stmt->execute([
-    ':tipo_pedido'       => $tipo_pedido,
-    ':nome_aluno'        => $nome_aluno,
-    ':data_nascimento'   => $dataNascimentoDb,
-    ':documento'         => $nomeFicheiro,
-    ':encarregado'       => $encarregado,
-    ':telefone'          => $telefone,
-    ':morada'            => $eConfirmacao ? '' : $morada,
-    ':classe_pretendida' => $classe_pretendida,
-    ':escola_anterior'   => $eConfirmacao ? '' : $escola_anterior,
-    ':observacoes'       => $observacoes,
-]);
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute([
+        ':tipo_pedido'       => $tipo_pedido,
+        ':estado'            => 'Pendente',
+        ':nome_aluno'        => $nome_aluno,
+        ':data_nascimento'   => $dataNascimentoDb,
+        ':documento'         => $nomeFicheiro,
+        ':encarregado'       => $encarregado,
+        ':telefone'          => $telefone,
+        ':morada'            => $eConfirmacao ? '' : $morada,
+        ':classe_pretendida' => $classe_pretendida,
+        ':classe_anterior'   => $eConfirmacao ? $classe_anterior : null,
+        ':escola_anterior'   => $eConfirmacao ? '' : $escola_anterior,
+        ':observacoes'       => $observacoes,
+    ]);
 
-header('Location: ../frontend/matriculas.html?sucesso=1');
-exit;
+    header('Location: ../frontend/matriculas.html?sucesso=1');
+    exit;
+} catch (Throwable $e) {
+    http_response_code(500);
+    die('Erro ao registar o pedido: ' . htmlspecialchars($e->getMessage()));
+}

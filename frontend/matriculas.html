@@ -14,9 +14,7 @@
           <span>Email: secretaria@escolanovaesperanca.ao</span>
         </div>
         <div class="top-actions">
-          <a href="informacoes.html" class="btn btn-sm btn-accent"
-            >Propinas e Uniforme</a
-          >
+          <a href="informacoes.html" class="btn btn-sm btn-accent">Propinas e Uniforme</a>
         </div>
       </div>
     </div>
@@ -24,26 +22,14 @@
     <header class="site-header">
       <div class="container header-inner">
         <a href="index.php" class="brand">
-          <img
-            src="images/logo-escola.png"
-            alt="Logótipo Escola Nova Esperança"
-            class="brand-logo"
-          />
+          <img src="images/logo-escola.png" alt="Logótipo Escola Nova Esperança" class="brand-logo" />
           <div class="brand-text">
             <span class="brand-name">Escola Nova Esperança</span>
             <span class="brand-sub">Pré-Escolar à 9.ª Classe</span>
           </div>
         </a>
 
-        <button
-          type="button"
-          class="menu-toggle"
-          id="menuToggle"
-          aria-label="Abrir menu"
-          aria-expanded="false"
-        >
-          ☰
-        </button>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
 
         <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
           <ul class="nav-list">
@@ -61,10 +47,7 @@
         <div class="container">
           <span class="badge">Ano Letivo</span>
           <h1>Matrícula Online</h1>
-          <p>
-            Preencha os dados pessoais e escolares do aluno para submeter o
-            pedido de matrícula ou confirmação.
-          </p>
+          <p>Submeta uma nova matrícula ou confirme a continuidade de um aluno já inscrito.</p>
         </div>
       </section>
 
@@ -79,24 +62,19 @@
           >
             <h2>Dados do Pedido</h2>
             <p class="form-desc" id="descFormulario">
-              Para nova matrícula, preencha todos os dados. Para confirmação,
-              basta indicar o aluno, classe e contacto.
+              Para nova matrícula, preencha todos os dados. Para confirmação, não precisa escolher classe nova: mostramos a última classe registada.
             </p>
 
             <div class="form-grid">
               <div class="form-group form-full">
                 <label for="tipoPedido">Tipo de pedido *</label>
                 <select id="tipoPedido" name="tipoPedido" required>
-                  <option value="Matrícula">
-                    Nova Matrícula (1.ª vez na escola)
-                  </option>
-                  <option value="Confirmação">
-                    Confirmação de Matrícula (aluno já inscrito)
-                  </option>
+                  <option value="Matrícula">Nova Matrícula (1.ª vez na escola)</option>
+                  <option value="Confirmação">Confirmação de Matrícula (aluno já inscrito)</option>
                 </select>
               </div>
 
-              <div class="form-group">
+              <div class="form-group form-full">
                 <label for="nomeAluno">Nome completo do aluno *</label>
                 <input
                   type="text"
@@ -107,143 +85,93 @@
                 />
               </div>
 
-              <div class="form-group campo-apenas-matricula">
-                <label for="dataNascimento">Data de nascimento *</label>
-                <input
-                  type="date"
-                  id="dataNascimento"
-                  name="dataNascimento"
-                  required
-                />
+              <div class="form-group form-full campo-apenas-confirmacao" style="display:none;">
+                <label for="classeAnteriorDisplay">Classe anterior registada (somente leitura)</label>
+                <input type="text" id="classeAnteriorDisplay" readonly value="A aguardar pesquisa..." />
+                <input type="hidden" id="classeAnteriorRegistro" name="classeAnteriorRegistro" value="" />
               </div>
 
               <div class="form-group campo-apenas-matricula">
-                <label for="documento"
-                  >Documento (cédula / BI / declaração)</label
-                >
-                <input
-                  type="file"
-                  id="documento"
-                  name="documento"
-                  accept=".pdf,.jpg,.jpeg,.png"
-                />
+                <label for="dataNascimento">Data de nascimento *</label>
+                <input type="date" id="dataNascimento" name="dataNascimento" required />
+              </div>
+
+              <div class="form-group campo-apenas-matricula">
+                <label for="documento">Documento (cédula / BI / declaração)</label>
+                <input type="file" id="documento" name="documento" accept=".pdf,.jpg,.jpeg,.png" />
               </div>
 
               <div class="form-group">
-                <label for="encarregado"
-                  >Nome do encarregado de educação *</label
-                >
-                <input
-                  type="text"
-                  id="encarregado"
-                  name="encarregado"
-                  required
-                  placeholder="Ex.: Maria António"
-                />
+                <label for="encarregado">Nome do encarregado de educação *</label>
+                <input type="text" id="encarregado" name="encarregado" required placeholder="Ex.: Maria António" />
               </div>
 
               <div class="form-group">
                 <label for="telefone">Telefone de contacto *</label>
-                <input
-                  type="tel"
-                  id="telefone"
-                  name="telefone"
-                  required
-                  placeholder="Ex.: +244 923 000 000"
-                />
+                <input type="tel" id="telefone" name="telefone" required placeholder="Ex.: +244 923 000 000" />
               </div>
 
               <div class="form-group form-full campo-apenas-matricula">
                 <label for="morada">Morada / Bairro</label>
-                <input
-                  type="text"
-                  id="morada"
-                  name="morada"
-                  placeholder="Ex.: Bairro Maianga, Rua Direita"
-                />
+                <input type="text" id="morada" name="morada" placeholder="Ex.: Bairro Maianga, Rua Direita" />
               </div>
             </div>
 
-            <hr class="form-divider" />
+            <hr class="form-divider campo-apenas-matricula" />
 
-            <h2>Dados Escolares</h2>
-            <p class="form-desc">
-              Selecione a classe pretendida e observações se necessário.
-            </p>
+            <div class="campo-apenas-matricula">
+              <h2>Dados Escolares</h2>
+              <p class="form-desc">Selecione a classe pretendida e o histórico escolar recente.</p>
 
-            <div class="form-grid">
-              <div class="form-group">
-                <label for="classePretendida">Classe pretendida *</label>
-                <select id="classePretendida" name="classePretendida" required>
-                  <option value="">Selecione uma opção</option>
-                  <option value="Pré-Escolar">Educação Pré-Escolar</option>
-                  <option value="1.ª Classe">1.ª Classe</option>
-                  <option value="2.ª Classe">2.ª Classe</option>
-                  <option value="3.ª Classe">3.ª Classe</option>
-                  <option value="4.ª Classe">4.ª Classe</option>
-                  <option value="5.ª Classe">5.ª Classe</option>
-                  <option value="6.ª Classe">6.ª Classe</option>
-                  <option value="7.ª Classe">7.ª Classe</option>
-                  <option value="8.ª Classe">8.ª Classe</option>
-                  <option value="9.ª Classe">9.ª Classe</option>
-                </select>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="classePretendida">Classe pretendida *</label>
+                  <select id="classePretendida" name="classePretendida" required>
+                    <option value="">Selecione uma opção</option>
+                    <option value="Pré-Escolar">Educação Pré-Escolar</option>
+                    <option value="1.ª Classe">1.ª Classe</option>
+                    <option value="2.ª Classe">2.ª Classe</option>
+                    <option value="3.ª Classe">3.ª Classe</option>
+                    <option value="4.ª Classe">4.ª Classe</option>
+                    <option value="5.ª Classe">5.ª Classe</option>
+                    <option value="6.ª Classe">6.ª Classe</option>
+                    <option value="7.ª Classe">7.ª Classe</option>
+                    <option value="8.ª Classe">8.ª Classe</option>
+                    <option value="9.ª Classe">9.ª Classe</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="escolaAnterior">Escola de origem (se aplicável)</label>
+                  <input type="text" id="escolaAnterior" name="escolaAnterior" placeholder="Ex.: Escola Primária n.º 12" />
+                </div>
               </div>
+            </div>
 
-              <div class="form-group campo-apenas-matricula">
-                <label for="escolaAnterior"
-                  >Escola de origem (se aplicável)</label
-                >
-                <input
-                  type="text"
-                  id="escolaAnterior"
-                  name="escolaAnterior"
-                  placeholder="Ex.: Escola Primária n.º 12"
-                />
-              </div>
-
+            <div class="form-grid mt-4">
               <div class="form-group form-full">
                 <label for="observacoes">Observações adicionais</label>
-                <textarea
-                  id="observacoes"
-                  name="observacoes"
-                  rows="3"
-                  placeholder="Informações úteis sobre o aluno, confirmação ou turno..."
-                ></textarea>
+                <textarea id="observacoes" name="observacoes" rows="3" placeholder="Informações úteis..."></textarea>
               </div>
             </div>
 
-            <div
-              id="feedbackMatricula"
-              class="feedback-box"
-              role="alert"
-              hidden
-            ></div>
+            <div id="feedbackMatricula" class="feedback-box" role="alert" hidden></div>
 
             <div class="form-actions">
-              <button type="submit" class="btn btn-primary" id="btnEnviarMatricula">
-                Enviar Pedido de Matrícula
-              </button>
-              <button type="reset" class="btn btn-outline">
-                Limpar Campos
-              </button>
+              <button type="submit" class="btn btn-primary" id="btnEnviarMatricula">Enviar Pedido de Matrícula</button>
+              <button type="reset" class="btn btn-outline">Limpar Campos</button>
             </div>
           </form>
 
           <aside class="info-box">
             <div class="info-box-content">
-              <h3>Como funciona a matrícula</h3>
-              <p>
-                Após o envio online, a secretaria analisa os dados e entra em
-                contacto para concluir o processo presencial.
-              </p>
+              <h3>Como funciona</h3>
+              <p>A secretaria analisa o pedido e regista decisão com auditoria.</p>
               <ul class="check-list">
-                <li>Cópia do documento de identificação ou cédula</li>
-                <li>Boletim de vacinas / declaração escolar anterior</li>
-                <li>Confirmação de vaga e propina inicial</li>
+                <li>Nova matrícula exige classe e documento</li>
+                <li>Confirmação usa a classe anterior registada</li>
               </ul>
-              <a href="informacoes.html" class="btn btn-outline btn-block"
-                >Ver Propinas e Uniforme</a
-              >
+              <a href="informacoes.html" class="btn btn-outline btn-block">Ver Propinas e Uniforme</a>
             </div>
           </aside>
         </div>
@@ -251,56 +179,69 @@
     </main>
 
     <footer class="site-footer">
-      <div class="container footer-grid">
-        <div>
-          <h3>Escola Nova Esperança</h3>
-          <p>Ensino de referência da Educação Pré-Escolar à 9.ª Classe.</p>
-        </div>
-        <div>
-          <h4>Navegação</h4>
-          <ul class="footer-links">
-            <li><a href="index.php">Início</a></li>
-            <li><a href="matriculas.html">Matrículas Online</a></li>
-            <li><a href="comunicados.php">Comunicados</a></li>
-            <li><a href="informacoes.html">Propinas e Uniforme</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Secretaria</h4>
-          <p>Segunda a Sexta: 07:30 - 15:30</p>
-          <p>Tel: +244 900 000 000</p>
-          <p>Email: secretaria@escolanovaesperanca.ao</p>
-        </div>
-      </div>
       <div class="container footer-bottom">
-        <p>
-          © <span id="anoAtual">2026</span> Escola Nova Esperança. Todos os
-          direitos reservados.
-        </p>
+        <p>© <span id="anoAtual">2026</span> Escola Nova Esperança.</p>
       </div>
     </footer>
 
     <script src="js/main.js"></script>
     <script>
       const tipoSelect = document.getElementById("tipoPedido");
+      const nomeInput = document.getElementById("nomeAluno");
       const camposMatricula = document.querySelectorAll(".campo-apenas-matricula");
+      const camposConfirmacao = document.querySelectorAll(".campo-apenas-confirmacao");
+      const classeDisplay = document.getElementById("classeAnteriorDisplay");
+      const classeHidden = document.getElementById("classeAnteriorRegistro");
       const dataNasc = document.getElementById("dataNascimento");
+      const classePret = document.getElementById("classePretendida");
       const btnEnviar = document.getElementById("btnEnviarMatricula");
+
+      let timerBusca = null;
+
+      async function buscarHistorico() {
+        if (tipoSelect.value !== "Confirmação") return;
+        const nome = nomeInput.value.trim();
+        if (nome.length < 3) {
+          classeDisplay.value = "Digite o nome completo do aluno...";
+          classeHidden.value = "";
+          return;
+        }
+        try {
+          const resp = await fetch(`../backend/buscar_historico_aluno.php?nome=${encodeURIComponent(nome)}`);
+          const data = await resp.json();
+          if (data.encontrado && data.classe_anterior) {
+            classeDisplay.value = `${data.classe_anterior} (último registo)`;
+            classeHidden.value = data.classe_anterior;
+          } else {
+            classeDisplay.value = "Sem histórico encontrado";
+            classeHidden.value = "";
+          }
+        } catch {
+          classeDisplay.value = "Erro ao consultar histórico";
+        }
+      }
 
       function atualizarModoPedido() {
         const ehConfirmacao = tipoSelect.value === "Confirmação";
         camposMatricula.forEach((el) => {
           el.style.display = ehConfirmacao ? "none" : "";
         });
+        camposConfirmacao.forEach((el) => {
+          el.style.display = ehConfirmacao ? "" : "none";
+        });
         if (dataNasc) dataNasc.required = !ehConfirmacao;
+        if (classePret) classePret.required = !ehConfirmacao;
         if (btnEnviar) {
-          btnEnviar.textContent = ehConfirmacao
-            ? "Enviar Confirmação"
-            : "Enviar Pedido de Matrícula";
+          btnEnviar.textContent = ehConfirmacao ? "Enviar Confirmação" : "Enviar Pedido de Matrícula";
         }
+        if (ehConfirmacao) buscarHistorico();
       }
 
       tipoSelect.addEventListener("change", atualizarModoPedido);
+      nomeInput.addEventListener("input", () => {
+        clearTimeout(timerBusca);
+        timerBusca = setTimeout(buscarHistorico, 300);
+      });
       atualizarModoPedido();
 
       if (new URLSearchParams(window.location.search).get("sucesso") === "1") {
@@ -308,8 +249,7 @@
         if (fb) {
           fb.hidden = false;
           fb.className = "feedback-box feedback-sucesso";
-          fb.textContent =
-            "Pedido enviado com sucesso! A secretaria entrará em contacto em breve.";
+          fb.textContent = "Pedido enviado com sucesso! A secretaria entrará em contacto em breve.";
         }
       }
     </script>

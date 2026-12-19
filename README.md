@@ -1,108 +1,86 @@
-# Sistema Web Escolar (Pré-Escolar à 9.ª Classe)
+# Escola Nova Esperança — Sistema de Gestão Escolar (CMS)
 
-Projeto desenvolvido no âmbito do estágio curricular com o objetivo de criar uma plataforma web institucional e funcional para uma instituição de ensino que abrange desde a **Educação Pré-Escolar até à 9.ª Classe**.
+Plataforma web e painel administrativo desenvolvidos para a **Escola Nova Esperança** (Educação Pré-Escolar à 9.ª Classe), substituindo o site estático anterior por um fluxo dinâmico de matrículas, confirmações, comunicados, corpo docente, quadro de honra e controlo de acessos.
 
----
+## Estado Atual do Projeto
 
-##  Objetivos do Projeto
+- **Ambiente local (XAMPP / Apache + PHP 8 + MySQL):** Funcional para testes, demonstração e defesa académica.
+- **Deploy público (produção):** **Pendente** — requer endurecimento de segurança, variáveis de ambiente (`.env`), HTTPS, limpeza de dados de teste e revisão de caminhos/estrutura.
 
-- Disponibilizar um canal digital acessível e responsivo para encarregados de educação, candidatos e comunidade escolar.
-- Facilitar o processo de candidatura e matrícula online.
-- Centralizar comunicados, informações de propinas, regras do uniforme escolar e o histórico de mérito académico.
+## Funcionalidades Implementadas
 
----
+### Área Pública
+- **Página inicial (`frontend/index.php`):** Apresentação institucional, carrossel Swiper, níveis de ensino, comunicados recentes e **Quadro de Honra / Melhores Alunos** (exibido apenas quando divulgado pela gestão).
+- **Matrículas e Confirmações (`frontend/matriculas.html`):**
+  - **Nova Matrícula:** Solicita dados completos, classe pretendida e anexo opcional de documento.
+  - **Confirmação:** Modo simplificado que oculta campos dispensáveis e consulta a última classe registada do aluno via `backend/buscar_historico_aluno.php`.
+- **Comunicados e Estado dos Pedidos (`frontend/comunicados.php`):** Pesquisa/filtro de comunicados e consulta pública das listas de pedidos por estado (**Aceites**, **Rejeitados** e **Pendentes**).
+- **Informações (`frontend/informacoes.html`):** Tabela de propinas, prazos e especificações do uniforme.
 
-##  Funcionalidades Principais
+### Painel Administrativo (`frontend/gestao.php`)
+- **Autenticação e perfis (`utilizadores`):** `admin` (Administrador) e `secretaria` (Semi-Gestor), com `password_hash()` / `password_verify()` e `session_regenerate_id(true)`.
+- **Decisões com auditoria e trava hierárquica:**
+  - Registo de `decidido_por`, `decidido_cargo` e `decidido_em` na tabela `matriculas`.
+  - Após decisão final (`Aprovada` ou `Rejeitada`), os botões de decisão ficam desabilitados para semi-gestores; apenas o `admin` pode reabrir (`Pendente`) ou alterar decisões finais.
+- **Gestão de anexos (`backend/ver_documento.php`):** Entrega de documentos condicionado a sessão autenticada e validação de nome/extensão.
+- **CRUD operacional:** Professores (`professores`), Melhores Alunos (`melhores_alunos`) e Comunicados (`comunicados`).
+- **Gestão de equipa (apenas `admin`):** Criação e remoção de contas de semi-gestor (`secretaria`).
 
-1. **Histórico do Melhor Aluno (Página Inicial):** Apresentação do percurso e histórico dos alunos que mais se destacaram ao longo dos anos letivos.
-2. **Matrículas Online:** Formulário completo para preenchimento de dados pessoais e escolares do candidato (da Pré-Escolar à 9.ª Classe) pelo encarregado de educação ou aluno.
-3. **Publicação de Comunicados:** Área dedicada à divulgação de avisos, circulares e informações importantes da escola.
-4. **Consulta de Propinas:** Tabela de valores das propinas por nível de ensino e informações sobre prazos e modalidades de pagamento.
-5. **Informações sobre o Uniforme:** Apresentação do modelo, peças obrigatórias e orientações referentes ao uniforme escolar.
-6. **Design Responsivo:** Interface adaptável a computadores, tablets e telemóveis.
-
----
-
-##  Tecnologias Utilizadas
-
-- **Frontend:** HTML5, CSS3 (Design Responsivo) e JavaScript (Fetch API)
-- **Backend:** Node.js com Express
-- **Base de Dados:** SQLite (relacional)
-- **Controlo de Versões:** Git & GitHub
-
----
-
-##  Estrutura do Projeto
+## Estrutura do Projeto
 
 ```text
-site-escolar/
+Site-institucional-Escolar/
 ├── backend/
-│   ├── server.js          # Servidor Express e rotas da API
-│   ├── database.js        # Configuração da base de dados e tabelas
-│   └── escola.db          # Ficheiro da base de dados SQLite
+│   ├── buscar_historico_aluno.php
+│   ├── inserir_aluno.php
+│   └── ver_documento.php
+├── config/
+│   └── conexao.php
 ├── frontend/
-│   ├── index.html         # Página inicial (Apresentação, Comunicados, Melhor Aluno)
-│   ├── matriculas.html    # Formulário de matrícula online
-│   ├── informacoes.html   # Consulta de propinas e uniforme escolar
-│   ├── admin.html         # Gestão de comunicados e consulta de matrículas
 │   ├── css/
-│   │   └── style.css      # Estilos e regras de responsividade
+│   │   ├── style.css
+│   │   └── swiper-bundle.min.css
 │   ├── js/
-│   │   └── main.js        # Lógica de consumo da API e interatividade
-│   └── img/               # Imagens do projeto (escola, uniforme, alunos)
-├── package.json
+│   │   ├── comunicados.php
+│   │   ├── gestao.php
+│   │   └── main.js
+│   ├── comunicados.php
+│   ├── gestao.php
+│   ├── index.php
+│   ├── informacoes.html
+│   └── matriculas.html
+├── uploads/                 # Criada/usada pelo backend (requer permissão de escrita do Apache)
 └── README.md
 ```
 
----
+## Base de Dados (MySQL)
 
-## 🗄️ Arquitetura da Base de Dados (Mínimo: 2 Tabelas)
+Base utilizada localmente: `escola_nova_esperanca`.
 
-1. **`matriculas`**
-   - Armazena os pedidos de matrícula e candidatura (`id`, `nome_candidato`, `data_nascimento`, `classe_pretendida`, `escola_anterior`, `nome_encarregado`, `telefone`, `email`, `estado`, `criado_em`).
-2. **`publicacoes_escola`**
-   - Armazena comunicados, informações de propinas, detalhes do uniforme e registos do histórico do melhor aluno (`id`, `categoria`, `titulo`, `subtitulo`, `conteudo`, `destaque`, `publicado_em`).
+- `utilizadores`: contas (`admin`, `secretaria`), estado `ativo`.
+- `matriculas`: `tipo_pedido` (`Matrícula`, `Confirmação`), `estado` (`Pendente`, `Aprovada`, `Rejeitada`), `classe_anterior`, `documento`, `decidido_por`, `decidido_cargo`, `decidido_em`.
+- `professores`: corpo docente, disciplinas, classes e contactos.
+- `melhores_alunos`: destaques divulgados manualmente pela gestão.
+- `comunicados`: avisos públicos por categoria.
 
----
+> Nota de migração: caso a coluna `data_nascimento` ainda seja `NOT NULL` em instalações antigas, execute `ALTER TABLE matriculas MODIFY data_nascimento DATE NULL;` para suportar confirmações sem data de nascimento.
 
-## 🔌 Rotas da API (Mínimo: 4 Rotas)
+## Instalação Local (XAMPP no Linux)
 
-| Método | Rota | Descrição |
-| :--- | :--- | :--- |
-| `GET` | `/api/publicacoes` | Lista comunicados, propinas, uniforme e histórico do melhor aluno (suporta filtro `?categoria=`). |
-| `POST` | `/api/publicacoes` | Regista um novo comunicado ou publicação institucional na base de dados. |
-| `GET` | `/api/matriculas` | Lista todas as matrículas submetidas através do site. |
-| `POST` | `/api/matriculas` | Recebe e valida os dados do formulário de matrícula online. |
-
----
-
-## 🚀 Como Executar o Projeto Localmente
-
-1. **Clonar o repositório:**
+1. Coloque o repositório em `htdocs/` (ex.: `/opt/lampp/htdocs/Site-institucional-Escolar`).
+2. Inicie Apache e MySQL no XAMPP e crie/atualize a base `escola_nova_esperanca` no phpMyAdmin.
+3. Configure a ligação PDO em `config/conexao.php`.
+4. Garanta permissões de escrita na pasta `uploads/` para o utilizador do Apache:
    ```bash
-   git clone <URL_DO_REPOSITORIO_GITHUB>
-   cd site-escolar
+   mkdir -p uploads
+   sudo chown -R daemon:daemon uploads
+   sudo chmod 775 uploads
    ```
+5. Aceda a `http://localhost/Site-institucional-Escolar/frontend/index.php` e ao painel em `.../frontend/gestao.php`.
 
-2. **Instalar as dependências:**
-   ```bash
-   npm install
-   ```
+## Pendências Antes do Deploy em Produção
 
-3. **Iniciar o servidor:**
-   ```bash
-   npm start
-   ```
-
-4. **Aceder no navegador:**
-   - Abrir `http://localhost:3000`
-
----
-
-## 👥 Equipa e Fluxo de Trabalho (GitHub)
-
-- **Líder (Guardião do Projeto):** Criação e gestão do repositório, acompanhamento de commits/pull requests e validação das entregas.
-- **Frontend:** Desenvolvimento das páginas responsivas, identidade visual e integração com as APIs.
-- **Backend:** Modelação da base de dados, implementação das rotas da API e ligação ao frontend.
-
-> **Nota de colaboração:** Todas as alterações devem ser comunicadas e encaminhadas através do repositório central no GitHub para acompanhamento do líder e do professor orientador.
+- **Segurança de ficheiros:** Mover `uploads/` para fora do *DocumentRoot* (ou reforçar regras do servidor web), validar tipo MIME real e limitar tamanho de envio.
+- **Configuração e erros:** Substituir credenciais locais por `.env`/variáveis de ambiente, usar utilizador MySQL dedicado e desativar `display_errors` em produção.
+- **Proteções web:** Adicionar tokens CSRF, mover remoções via `GET` para `POST`, forçar HTTPS, endurecer cookies de sessão (`HttpOnly`, `Secure`, `SameSite`) e aplicar `noindex, nofollow` no painel.
+- **Limpeza e histórico:** Remover dados de teste, rever contactos fictícios, validar ficheiros/caminhos pendentes no disco e limpar credenciais/commits antigos do histórico Git antes de publicar.
