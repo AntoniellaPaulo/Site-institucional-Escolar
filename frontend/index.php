@@ -3,6 +3,9 @@ require_once __DIR__ . '/../config/conexao.php';
 
 $stmt = $pdo->query('SELECT * FROM comunicados ORDER BY criado_em DESC, id DESC LIMIT 2');
 $comunicadosRecentes = $stmt->fetchAll();
+
+$stmtAlunos = $pdo->query('SELECT * FROM melhores_alunos ORDER BY ano_letivo DESC, id DESC LIMIT 3');
+$melhoresAlunos = $stmtAlunos->fetchAll();
 ?>
 <!DOCTYPE html>
 <html lang="pt">
@@ -151,7 +154,7 @@ $comunicadosRecentes = $stmt->fetchAll();
       </div>
     </section>
 
-    <!-- Histórico do Melhor Aluno -->
+    <!-- Histórico do Melhor Aluno (dinâmico via MySQL) -->
     <section class="section section-alt" id="melhor-aluno">
       <div class="container">
         <div class="section-header">
@@ -160,41 +163,26 @@ $comunicadosRecentes = $stmt->fetchAll();
         </div>
 
         <div class="grid-3" id="listaMelhoresAlunos">
-          <article class="card highlight-card">
-            <div class="card-body">
-              <div class="student-badge">1.º Lugar · 2025</div>
-              <span class="tag tag-gold">9.ª Classe · Média 18,4</span>
-              <h3>Ana Luísa Mendes</h3>
-              <p>
-                Destacou-se em Matemática e Língua Portuguesa, concluindo a 9.ª Classe com mérito
-                e participação ativa nas atividades científicas da escola.
-              </p>
-            </div>
-          </article>
-
-          <article class="card highlight-card">
-            <div class="card-body">
-              <div class="student-badge">1.º Lugar · 2024</div>
-              <span class="tag tag-gold">9.ª Classe · Média 17,9</span>
-              <h3>Carlos Eduardo Silva</h3>
-              <p>
-                Percurso exemplar desde a 5.ª Classe, reconhecido pela assiduidade, disciplina
-                e excelente desempenho nas avaliações finais.
-              </p>
-            </div>
-          </article>
-
-          <article class="card highlight-card">
-            <div class="card-body">
-              <div class="student-badge">1.º Lugar · 2023</div>
-              <span class="tag tag-gold">6.ª Classe · Média 8</span>
-              <h3>Beatriz João Neto</h3>
-              <p>
-                Melhor aluna do ensino primário, destacando-se pela evolução contínua em leitura,
-                expressão escrita e espírito de entreajuda.
-              </p>
-            </div>
-          </article>
+          <?php if (empty($melhoresAlunos)): ?>
+            <p class="form-desc" style="grid-column: 1 / -1; text-align: center;">
+              O quadro de honra será divulgado em breve pela direção escolar.
+            </p>
+          <?php else: ?>
+            <?php foreach ($melhoresAlunos as $aluno): ?>
+              <article class="card highlight-card">
+                <div class="card-body">
+                  <div class="student-badge">
+                    <?= htmlspecialchars($aluno['posicao']) ?> · <?= htmlspecialchars($aluno['ano_letivo']) ?>
+                  </div>
+                  <span class="tag tag-gold">
+                    <?= htmlspecialchars($aluno['classe']) ?> · Média <?= htmlspecialchars($aluno['media']) ?>
+                  </span>
+                  <h3><?= htmlspecialchars($aluno['nome_aluno']) ?></h3>
+                  <p><?= nl2br(htmlspecialchars($aluno['descricao'])) ?></p>
+                </div>
+              </article>
+            <?php endforeach; ?>
+          <?php endif; ?>
         </div>
       </div>
     </section>

@@ -3,6 +3,13 @@ require_once __DIR__ . '/../config/conexao.php';
 
 $stmt = $pdo->query('SELECT * FROM comunicados ORDER BY criado_em DESC, id DESC');
 $comunicados = $stmt->fetchAll();
+
+$stmtAlunos = $pdo->query('SELECT nome_aluno, tipo_pedido, classe_pretendida, estado, criado_em FROM matriculas ORDER BY criado_em DESC, id DESC');
+$pedidos = $stmtAlunos->fetchAll();
+
+$aceites   = array_values(array_filter($pedidos, fn($p) => ($p['estado'] ?? '') === 'Aprovada'));
+$rejeitados = array_values(array_filter($pedidos, fn($p) => ($p['estado'] ?? '') === 'Rejeitada'));
+$pendentes = array_values(array_filter($pedidos, fn($p) => ($p['estado'] ?? 'Pendente') === 'Pendente'));
 ?>
 <!DOCTYPE html>
 <html lang="pt">
@@ -55,8 +62,8 @@ $comunicados = $stmt->fetchAll();
     <section class="page-banner">
       <div class="container">
         <span class="badge">Avisos Oficiais</span>
-        <h1>Comunicados e Informações</h1>
-        <p>Acompanhe os comunicados, calendário escolar e orientações da Escola Nova Esperança.</p>
+        <h1>Comunicados e Estado das Matrículas</h1>
+        <p>Acompanhe os comunicados oficiais e as listas de alunos aceites, rejeitados ou em análise.</p>
       </div>
     </section>
 
@@ -86,6 +93,93 @@ $comunicados = $stmt->fetchAll();
               </article>
             <?php endforeach; ?>
           <?php endif; ?>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="listas-alunos">
+      <div class="container">
+        <div class="section-header left">
+          <span class="tag tag-gold">Secretaria</span>
+          <h2>Listas de Matrículas e Confirmações</h2>
+          <p>Consulta pública por estado do processo.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-body">
+              <span class="tag tag-aprovada">Aceites (<?= count($aceites) ?>)</span>
+              <div class="table-wrap mt-4">
+                <table class="data-table">
+                  <thead>
+                    <tr><th>Aluno</th><th>Tipo / Classe</th></tr>
+                  </thead>
+                  <tbody>
+                    <?php if (empty($aceites)): ?>
+                      <tr><td colspan="2" class="table-empty">Sem registos.</td></tr>
+                    <?php else: ?>
+                      <?php foreach ($aceites as $a): ?>
+                        <tr>
+                          <td><?= htmlspecialchars($a['nome_aluno']) ?></td>
+                          <td><div class="table-sub"><?= htmlspecialchars($a['tipo_pedido']) ?> · <?= htmlspecialchars($a['classe_pretendida']) ?></div></td>
+                        </tr>
+                      <?php endforeach; ?>
+                    <?php endif; ?>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-body">
+              <span class="tag tag-rejeitada">Rejeitados (<?= count($rejeitados) ?>)</span>
+              <div class="table-wrap mt-4">
+                <table class="data-table">
+                  <thead>
+                    <tr><th>Aluno</th><th>Tipo / Classe</th></tr>
+                  </thead>
+                  <tbody>
+                    <?php if (empty($rejeitados)): ?>
+                      <tr><td colspan="2" class="table-empty">Sem registos.</td></tr>
+                    <?php else: ?>
+                      <?php foreach ($rejeitados as $r): ?>
+                        <tr>
+                          <td><?= htmlspecialchars($r['nome_aluno']) ?></td>
+                          <td><div class="table-sub"><?= htmlspecialchars($r['tipo_pedido']) ?> · <?= htmlspecialchars($r['classe_pretendida']) ?></div></td>
+                        </tr>
+                      <?php endforeach; ?>
+                    <?php endif; ?>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-body">
+              <span class="tag tag-gold">Pendentes (<?= count($pendentes) ?>)</span>
+              <div class="table-wrap mt-4">
+                <table class="data-table">
+                  <thead>
+                    <tr><th>Aluno</th><th>Tipo / Classe</th></tr>
+                  </thead>
+                  <tbody>
+                    <?php if (empty($pendentes)): ?>
+                      <tr><td colspan="2" class="table-empty">Sem registos.</td></tr>
+                    <?php else: ?>
+                      <?php foreach ($pendentes as $p): ?>
+                        <tr>
+                          <td><?= htmlspecialchars($p['nome_aluno']) ?></td>
+                          <td><div class="table-sub"><?= htmlspecialchars($p['tipo_pedido']) ?> · <?= htmlspecialchars($p['classe_pretendida']) ?></div></td>
+                        </tr>
+                      <?php endforeach; ?>
+                    <?php endif; ?>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

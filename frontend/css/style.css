@@ -919,6 +919,16 @@ ul {
   background-color: #b91c1c;
 }
 
+.tag-aprovada {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.tag-rejeitada {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
 /* =========================================
    RESPONSIVIDADE
    ========================================= */
