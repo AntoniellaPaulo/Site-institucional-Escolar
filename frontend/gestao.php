@@ -53,10 +53,36 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['acao'] ?? '') === 'login')
     $erroLogin = 'Utilizador ou palavra-passe incorretos.';
 }
 
-$autenticado = !empty($_SESSION['gestor_id']);
-$isAdmin     = $autenticado && (($_SESSION['gestor_cargo'] ?? '') === 'admin');
-$cargoAtual  = $_SESSION['gestor_cargo'] ?? 'secretaria';
-$gestorId    = (int) ($_SESSION['gestor_id'] ?? 0);
+$autenticado = false;
+$isAdmin     = false;
+$cargoAtual  = 'secretaria';
+$gestorId    = 0;
+$gestorNome  = '';
+
+if (!empty($_SESSION['gestor_id'])) {
+    $stmtSess = $pdo->prepare('SELECT id, nome, cargo, ativo FROM utilizadores WHERE id = :id LIMIT 1');
+    $stmtSess->execute([':id' => (int) $_SESSION['gestor_id']]);
+    $gestorAtivo = $stmtSess->fetch(PDO::FETCH_ASSOC);
+
+    if ($gestorAtivo && (int) $gestorAtivo['ativo'] === 1) {
+        $autenticado = true;
+        $gestorId    = (int) $gestorAtivo['id'];
+        $gestorNome  = (string) $gestorAtivo['nome'];
+        $cargoAtual  = (string) ($gestorAtivo['cargo'] ?? 'secretaria');
+        $isAdmin     = ($cargoAtual === 'admin');
+
+        $_SESSION['gestor_id']    = $gestorId;
+        $_SESSION['gestor_nome']  = $gestorNome;
+        $_SESSION['gestor_cargo'] = $cargoAtual;
+    } else {
+        session_unset();
+        session_destroy();
+        if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' || isset($_GET['apagar']) || isset($_GET['apagar_prof']) || isset($_GET['apagar_aluno']) || isset($_GET['apagar_gestor'])) {
+            header('Location: gestao.php');
+            exit;
+        }
+    }
+}
 
 $comunicados    = [];
 $matriculas     = [];
@@ -69,7 +95,7 @@ if ($autenticado) {
 
     // 1. Decisão de matrícula/confirmação com trava hierárquica e auditoria
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && $acao === 'estado_matricula') {
-        $idMat     = (int) ($_POST['id_matricula'] ?? 0);
+        $idMat      = (int) ($_POST['id_matricula'] ?? 0);
         $novoEstado = $_POST['estado'] ?? '';
 
         if ($idMat > 0 && in_array($novoEstado, ['Aprovada', 'Rejeitada', 'Pendente'], true)) {
@@ -78,21 +104,21 @@ if ($autenticado) {
             $atual = $sel->fetch(PDO::FETCH_ASSOC);
 
             if ($atual) {
-                $estadoAtual = $atual['estado'] ?? 'Pendente';
+                $estadoAtual      = $atual['estado'] ?? 'Pendente';
                 $decididoPorCargo = $atual['decidido_cargo'] ?? null;
 
-                $jaFinalizado = in_array($estadoAtual, ['Aprovada', 'Rejeitada'], true);
+                $jaFinalizado     = in_array($estadoAtual, ['Aprovada', 'Rejeitada'], true);
                 $decididoPorAdmin = ($decididoPorCargo === 'admin');
 
                 $podeAlterar = false;
                 if ($novoEstado === 'Pendente') {
-                    $podeAlterar = $isAdmin; // só admin reabre
+                    $podeAlterar = $isAdmin;
                 } elseif (!$jaFinalizado) {
-                    $podeAlterar = true; // pendente pode ser decidido por admin ou secretaria
+                    $podeAlterar = true;
                 } elseif ($isAdmin) {
-                    $podeAlterar = true; // admin pode alterar decisão final
+                    $podeAlterar = true;
                 } elseif (!$decididoPorAdmin) {
-                    $podeAlterar = false; // bloqueia alteração após decisão final para secretaria
+                    $podeAlterar = false;
                 }
 
                 if (!$podeAlterar) {
@@ -166,10 +192,10 @@ if ($autenticado) {
 
     // 4. Melhores alunos
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && $acao === 'novo_melhor_aluno') {
-        $nome = trim($_POST['nome_melhor'] ?? '');
+        $nome   = trim($_POST['nome_melhor'] ?? '');
         $classe = trim($_POST['classe_melhor'] ?? '');
-        $ano = trim($_POST['ano_letivo'] ?? '');
-        $media = trim($_POST['media'] ?? '');
+        $ano    = trim($_POST['ano_letivo'] ?? '');
+        $media  = trim($_POST['media'] ?? '');
         if ($nome !== '' && $classe !== '' && $ano !== '' && $media !== '') {
             $pdo->prepare('INSERT INTO melhores_alunos (nome_aluno, classe, ano_letivo, media, posicao, descricao) VALUES (:n, :c, :a, :m, :p, :d)')
                 ->execute([
@@ -195,9 +221,9 @@ if ($autenticado) {
 
     // 5. Semi-gestores (apenas admin)
     if ($isAdmin && $_SERVER['REQUEST_METHOD'] === 'POST' && $acao === 'novo_gestor') {
-        $nomeG = trim($_POST['nome_gestor'] ?? '');
+        $nomeG    = trim($_POST['nome_gestor'] ?? '');
         $usuarioG = trim($_POST['usuario_gestor'] ?? '');
-        $senhaG = $_POST['senha_gestor'] ?? '';
+        $senhaG   = $_POST['senha_gestor'] ?? '';
         if ($nomeG !== '' && $usuarioG !== '' && strlen($senhaG) >= 6) {
             $check = $pdo->prepare('SELECT COUNT(*) FROM utilizadores WHERE usuario = :u');
             $check->execute([':u' => $usuarioG]);
@@ -225,13 +251,13 @@ if ($autenticado) {
     }
 
     $comunicados = $pdo->query('SELECT * FROM comunicados ORDER BY criado_em DESC, id DESC')->fetchAll();
-    $matriculas = $pdo->query(
+    $matriculas  = $pdo->query(
         'SELECT m.*, u.nome AS decidido_nome
          FROM matriculas m
          LEFT JOIN utilizadores u ON u.id = m.decidido_por
          ORDER BY m.criado_em DESC, m.id DESC'
     )->fetchAll();
-    $professores = $pdo->query('SELECT * FROM professores ORDER BY nome ASC')->fetchAll();
+    $professores    = $pdo->query('SELECT * FROM professores ORDER BY nome ASC')->fetchAll();
     $melhoresAlunos = $pdo->query('SELECT * FROM melhores_alunos ORDER BY ano_letivo DESC, id DESC')->fetchAll();
     if ($isAdmin) {
         $utilizadores = $pdo->query('SELECT id, usuario, nome, cargo, ativo FROM utilizadores ORDER BY cargo ASC, id ASC')->fetchAll();
@@ -267,7 +293,7 @@ if ($autenticado) {
       <?php if ($autenticado): ?>
         <div class="admin-header-user">
           <span class="admin-user-label">
-            <strong><?= htmlspecialchars($_SESSION['gestor_nome']) ?></strong>
+            <strong><?= htmlspecialchars($gestorNome) ?></strong>
             (<?= $isAdmin ? 'Administrador' : 'Semi-Gestor' ?>)
           </span>
           <a href="gestao.php?sair=1" class="btn btn-sm btn-outline">Terminar Sessão</a>
@@ -402,7 +428,6 @@ if ($autenticado) {
             </div>
           </div>
 
-          <!-- Professores, Melhores Alunos, Comunicados e Semi-Gestores mantidos -->
           <div class="admin-block" id="professores">
             <div class="section-header left"><h2>Corpo Docente — Professores (<?= count($professores) ?>)</h2></div>
             <form method="POST" class="form-card" style="margin-bottom:1.5rem;">
@@ -530,7 +555,7 @@ if ($autenticado) {
                         <td><span class="tag <?= $u['cargo'] === 'admin' ? 'tag-gold' : '' ?> table-tag"><?= $u['cargo'] === 'admin' ? 'Administrador' : 'Semi-Gestor' ?></span></td>
                         <td>
                           <?php if ($u['cargo'] === 'secretaria'): ?>
-                            <a href="gestao.php?apagar_gestor=<?= (int) $u['id'] ?>" class="btn btn-sm btn-danger" onclick="return confirm('Remover?');">Remover</a>
+                            <a href="gestao.php?apagar_gestor=<?= (int) $u['id'] ?>" class="btn btn-sm btn-danger">Remover</a>
                           <?php else: ?>
                             <span class="table-sub">Conta principal</span>
                           <?php endif; ?>
