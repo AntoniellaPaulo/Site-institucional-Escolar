@@ -1,0 +1,5 @@
+.env
+*.zip
+uploads/*
+!uploads/.htaccess
+!uploads/.gitkeep

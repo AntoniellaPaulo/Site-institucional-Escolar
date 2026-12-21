@@ -10,6 +10,7 @@ Plataforma web e painel administrativo desenvolvidos para a **Escola Nova Espera
 ## Funcionalidades Implementadas
 
 ### Área Pública
+
 - **Página inicial (`frontend/index.php`):** Apresentação institucional, carrossel Swiper, níveis de ensino, comunicados recentes e **Quadro de Honra / Melhores Alunos** (exibido apenas quando divulgado pela gestão).
 - **Matrículas e Confirmações (`frontend/matriculas.html`):**
   - **Nova Matrícula:** Solicita dados completos, classe pretendida e anexo opcional de documento.
@@ -18,6 +19,7 @@ Plataforma web e painel administrativo desenvolvidos para a **Escola Nova Espera
 - **Informações (`frontend/informacoes.html`):** Tabela de propinas, prazos e especificações do uniforme.
 
 ### Painel Administrativo (`frontend/gestao.php`)
+
 - **Autenticação e perfis (`utilizadores`):** `admin` (Administrador) e `secretaria` (Semi-Gestor), com `password_hash()` / `password_verify()` e `session_regenerate_id(true)`.
 - **Decisões com auditoria e trava hierárquica:**
   - Registo de `decidido_por`, `decidido_cargo` e `decidido_em` na tabela `matriculas`.
@@ -80,7 +82,7 @@ Base utilizada localmente: `escola_nova_esperanca`.
 
 ## Pendências Antes do Deploy em Produção
 
-- **Segurança de ficheiros:** Mover `uploads/` para fora do *DocumentRoot* (ou reforçar regras do servidor web), validar tipo MIME real e limitar tamanho de envio.
+- **Segurança de ficheiros:** Mover `uploads/` para fora do _DocumentRoot_ (ou reforçar regras do servidor web), validar tipo MIME real e limitar tamanho de envio.
 - **Configuração e erros:** Substituir credenciais locais por `.env`/variáveis de ambiente, usar utilizador MySQL dedicado e desativar `display_errors` em produção.
 - **Proteções web:** Adicionar tokens CSRF, mover remoções via `GET` para `POST`, forçar HTTPS, endurecer cookies de sessão (`HttpOnly`, `Secure`, `SameSite`) e aplicar `noindex, nofollow` no painel.
 - **Limpeza e histórico:** Remover dados de teste, rever contactos fictícios, validar ficheiros/caminhos pendentes no disco e limpar credenciais/commits antigos do histórico Git antes de publicar.

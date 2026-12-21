@@ -13,7 +13,6 @@ $encarregado       = trim($_POST['encarregado'] ?? '');
 $telefone          = trim($_POST['telefone'] ?? '');
 $morada            = trim($_POST['morada'] ?? '');
 $classe_pretendida = trim($_POST['classePretendida'] ?? $_POST['classe_pretendida'] ?? '');
-$classe_anterior   = trim($_POST['classeAnteriorRegistro'] ?? '');
 $escola_anterior   = trim($_POST['escolaAnterior'] ?? $_POST['escola_anterior'] ?? '');
 $observacoes       = trim($_POST['observacoes'] ?? '');
 
@@ -21,74 +20,88 @@ if (!in_array($tipo_pedido, ['Matrícula', 'Confirmação'], true)) {
     $tipo_pedido = 'Matrícula';
 }
 
-$eConfirmacao = ($tipo_pedido === 'Confirmação');
 
-if ($nome_aluno === '' || $encarregado === '' || $telefone === '') {
-    die('Erro: preencha todos os campos obrigatórios.');
+if ($nome_aluno === '' || $encarregado === '' || $telefone === '' || $classe_pretendida === '') {
+    header('Location: ../frontend/matriculas.html?erro=campos');
+    exit;
 }
 
-if (!$eConfirmacao) {
-    if ($data_nascimento === '' || $classe_pretendida === '') {
-        die('Erro: informe data de nascimento e classe pretendida para nova matrícula.');
-    }
-} else {
-    if ($classe_anterior === '') {
-        $stmtHist = $pdo->prepare(
-            'SELECT classe_pretendida FROM matriculas WHERE LOWER(nome_aluno) = LOWER(:nome) ORDER BY id DESC LIMIT 1'
-        );
-        $stmtHist->execute([':nome' => $nome_aluno]);
-        $classe_anterior = (string) ($stmtHist->fetchColumn() ?: 'Não informada');
-    }
-    $classe_pretendida = $classe_anterior;
+if ($tipo_pedido === 'Matrícula' && $data_nascimento === '') {
+    header('Location: ../frontend/matriculas.html?erro=campos');
+    exit;
 }
 
-$dataNascimentoDb = (!$eConfirmacao && $data_nascimento !== '') ? $data_nascimento : null;
+$data_nascimento_bd = $data_nascimento !== '' ? $data_nascimento : null;
 
 $nomeFicheiro = null;
-if (!$eConfirmacao && isset($_FILES['documento']) && $_FILES['documento']['error'] === UPLOAD_ERR_OK) {
-    $pastaUploads = __DIR__ . '/../uploads';
-    if (!is_dir($pastaUploads) && !mkdir($pastaUploads, 0775, true) && !is_dir($pastaUploads)) {
-        die('Erro: não foi possível criar a pasta uploads.');
+if (isset($_FILES['documento']) && $_FILES['documento']['error'] !== UPLOAD_ERR_NO_FILE) {
+    if ($_FILES['documento']['error'] !== UPLOAD_ERR_OK) {
+        header('Location: ../frontend/matriculas.html?erro=upload');
+        exit;
+    }
+
+    
+    $tamanhoMaximo = 5 * 1024 * 1024;
+    if ($_FILES['documento']['size'] > $tamanhoMaximo) {
+        header('Location: ../frontend/matriculas.html?erro=tamanho');
+        exit;
     }
 
     $extensao = strtolower(pathinfo($_FILES['documento']['name'], PATHINFO_EXTENSION));
-    $permitidas = ['pdf', 'jpg', 'jpeg', 'png'];
+    $extensoesPermitidas = ['pdf', 'jpg', 'jpeg', 'png'];
 
-    if (!in_array($extensao, $permitidas, true)) {
-        die('Formato de ficheiro não permitido. Envie PDF, JPG ou PNG.');
+    if (!in_array($extensao, $extensoesPermitidas, true)) {
+        header('Location: ../frontend/matriculas.html?erro=formato');
+        exit;
+    }
+
+    
+    $finfo = new finfo(FILEINFO_MIME_TYPE);
+    $mimeReal = $finfo->file($_FILES['documento']['tmp_name']);
+    $mimesPermitidos = ['application/pdf', 'image/jpeg', 'image/png'];
+
+    if (!in_array($mimeReal, $mimesPermitidos, true)) {
+        header('Location: ../frontend/matriculas.html?erro=formato');
+        exit;
+    }
+
+    $pastaUploads = __DIR__ . '/../uploads';
+    if (!is_dir($pastaUploads)) {
+        mkdir($pastaUploads, 0775, true);
     }
 
     $nomeFicheiro = uniqid('doc_', true) . '.' . $extensao;
     if (!move_uploaded_file($_FILES['documento']['tmp_name'], $pastaUploads . '/' . $nomeFicheiro)) {
-        die('Erro ao guardar o documento. Verifique as permissões da pasta uploads.');
+        error_log('Falha ao mover ficheiro de upload para ' . $pastaUploads);
+        header('Location: ../frontend/matriculas.html?erro=upload');
+        exit;
     }
 }
 
 try {
     $sql = 'INSERT INTO matriculas
-            (tipo_pedido, estado, nome_aluno, data_nascimento, documento, encarregado, telefone, morada, classe_pretendida, classe_anterior, escola_anterior, observacoes)
+            (tipo_pedido, estado, nome_aluno, data_nascimento, documento, encarregado, telefone, morada, classe_pretendida, escola_anterior, observacoes)
             VALUES
-            (:tipo_pedido, :estado, :nome_aluno, :data_nascimento, :documento, :encarregado, :telefone, :morada, :classe_pretendida, :classe_anterior, :escola_anterior, :observacoes)';
+            (:tipo_pedido, "Pendente", :nome_aluno, :data_nascimento, :documento, :encarregado, :telefone, :morada, :classe_pretendida, :escola_anterior, :observacoes)';
 
     $stmt = $pdo->prepare($sql);
     $stmt->execute([
         ':tipo_pedido'       => $tipo_pedido,
-        ':estado'            => 'Pendente',
         ':nome_aluno'        => $nome_aluno,
-        ':data_nascimento'   => $dataNascimentoDb,
+        ':data_nascimento'   => $data_nascimento_bd,
         ':documento'         => $nomeFicheiro,
         ':encarregado'       => $encarregado,
         ':telefone'          => $telefone,
-        ':morada'            => $eConfirmacao ? '' : $morada,
+        ':morada'            => $morada,
         ':classe_pretendida' => $classe_pretendida,
-        ':classe_anterior'   => $eConfirmacao ? $classe_anterior : null,
-        ':escola_anterior'   => $eConfirmacao ? '' : $escola_anterior,
+        ':escola_anterior'   => $escola_anterior,
         ':observacoes'       => $observacoes,
     ]);
 
     header('Location: ../frontend/matriculas.html?sucesso=1');
     exit;
-} catch (Throwable $e) {
-    http_response_code(500);
-    die('Erro ao registar o pedido: ' . htmlspecialchars($e->getMessage()));
+} catch (PDOException $e) {
+    error_log('Erro ao gravar matrícula: ' . $e->getMessage());
+    header('Location: ../frontend/matriculas.html?erro=sistema');
+    exit;
 }
